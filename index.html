@@ -14,22 +14,24 @@
 <meta property="og:url" content="https://www.naknoy.com/">
 <meta property="og:image" content="https://www.naknoy.com/photos/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#FBFBFA">
+<meta name="theme-color" content="#141414">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Nak Noy Art Studio","url":"https://www.naknoy.com/"},{"@type":"Person","name":"Nak Noy","jobTitle":"Painter","url":"https://www.naknoy.com/","email":"naknoy18@gmail.com","telephone":"+85515323960","address":{"@type":"PostalAddress","addressLocality":"Siem Reap","addressCountry":"KH"},"sameAs":["https://www.facebook.com/naknoy.art/"]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=Jost:wght@400;500&family=Noto+Sans+Khmer:wght@400;500&family=Noto+Serif+Khmer:wght@300;400&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#FBFBFA;--fg:#14171C;--mute:#656B75;--line:#E3E4E6;--accent:#1F4E5F;--ok:#1F6B4F;--hold:#8A5A00;
+:root{--bg:#141414;--fg:#F3EFE6;--mute:#A39E92;--line:#2A2A2A;--accent:#D4AF37;--ok:#7FC99B;--hold:#E5B54E;
 --serif:'Syne','Noto Sans Khmer','Helvetica Neue',Arial,sans-serif;--sans:'Jost','Noto Sans Khmer','Helvetica Neue',Arial,sans-serif;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101317;--fg:#EEF0F2;--mute:#9AA1AB;--line:#272C33;--accent:#8FC1CF;--ok:#7FD1AD;--hold:#F0C569}}
-:root[data-theme="dark"]{--bg:#101317;--fg:#EEF0F2;--mute:#9AA1AB;--line:#272C33;--accent:#8FC1CF;--ok:#7FD1AD;--hold:#F0C569}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141414;--fg:#F3EFE6;--mute:#A39E92;--line:#2A2A2A;--accent:#D4AF37;--ok:#7FC99B;--hold:#E5B54E}}
+:root[data-theme="dark"]{--bg:#141414;--fg:#F3EFE6;--mute:#A39E92;--line:#2A2A2A;--accent:#D4AF37;--ok:#7FC99B;--hold:#E5B54E}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.75 var(--sans)}
 a{color:inherit}
-:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+:focus{outline:none}
+:focus-visible{outline:none}
+a:focus-visible{outline:1.5px solid var(--accent);outline-offset:3px}
 [data-view][hidden]{display:none}
 .wrap{max-width:1080px;margin:0 auto;padding:0 28px}
 h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;line-height:1.12}
@@ -51,6 +53,7 @@ body.scrolled nav{border-bottom-color:var(--line)}
 .hero>*:not(.herobg){position:relative;z-index:2}
 .hero .btn{color:#fff;border-color:#fff}
 .hero .btn.solid{background:#fff;color:#14171C}
+.hero .btn.solid{background:#E5B54E;color:#141414;border-color:#E5B54E}
 .hero h1{font-size:clamp(30px,4.6vw,58px);font-weight:500;letter-spacing:-.01em;line-height:1.12;max-width:15em;margin-bottom:26px;color:#fff}
 .hero p.lead{max-width:30em;color:rgba(255,255,255,.92);font-size:18px;line-height:1.7;margin-bottom:34px}
 .insp{border-top:1px solid var(--line);padding:80px 0 20px}
@@ -69,9 +72,9 @@ body.scrolled nav{border-bottom-color:var(--line)}
 .sfield{position:relative;max-width:480px}
 .sicon{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--mute);pointer-events:none}
 .sfield .search{max-width:none;padding:14px 16px 14px 48px;border:1px solid var(--mute);background:rgba(127,127,127,.08)}
-.sfield .search:focus{border-color:var(--fg);background:transparent}
+.sfield .search:focus,.sfield .search:focus-visible{border-color:rgba(223,180,84,.65);background:var(--bg);outline:none}
 .search{width:100%;max-width:440px;font:inherit;font-size:18px;padding:10px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;color:var(--fg);-webkit-appearance:none;appearance:none}
-.search:focus{border-bottom-color:var(--fg)}
+.search:focus,.search:focus-visible{border-bottom-color:rgba(223,180,84,.65);outline:none}
 .search::placeholder{color:var(--mute)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .count{font-size:14px;color:var(--mute);padding-bottom:30px}
@@ -248,8 +251,10 @@ html[lang="km"] body{line-height:1.9}
     <p style="color:var(--mute);max-width:34em" data-i18n="c_intro">To buy, add paintings to your cart and send the list to the studio. For any other question, message the studio.</p>
     <ul>
       <li><span data-i18n="c_phone">Phone</span><a href="tel:+85515323960">+855 15 323 960</a></li>
+      <li><span>Telegram</span><a href="https://t.me/Nak_Noy" target="_blank" rel="noopener noreferrer">@Nak_Noy</a></li>
       <li><span data-i18n="c_email">Email</span><a href="mailto:naknoy18@gmail.com">naknoy18@gmail.com</a></li>
-      <li><span>Facebook</span><a href="https://www.facebook.com/naknoy.art/">@naknoy.art</a></li>
+      <li><span>Facebook</span><a href="https://www.facebook.com/naknoy.art/">@Nak Noy</a></li>
+      <li><span>Instagram</span><a href="https://www.instagram.com/nak.noy/" target="_blank" rel="noopener noreferrer">@Nak Noy</a></li>
       <li><span data-i18n="c_studio">Studio</span><a href="https://maps.app.goo.gl/31K6YDLyLnqFvtbc6" target="_blank" rel="noopener noreferrer" data-i18n="c_loc">Siem Reap, Cambodia</a></li>
     </ul>
   </section>
@@ -263,9 +268,9 @@ const ORDER_FORM={url:"https://api.web3forms.com/submit",key:""};
 const CHANNELS={whatsapp:"85515323960",telegram:"",messenger:"naknoy.art",sms:"+85515323960",email:"naknoy18@gmail.com"};
 
 const ARTIST_PHOTO="";
-const ARTIST_PHOTOS=[];
-const HOME_IMAGE="";
-const HERO_IMAGE="";
+const ARTIST_PHOTOS=["photos/26-selfportraid-1.jpg"];
+const HOME_IMAGE="photos/home page/front-cover-2.jpg";
+const HERO_IMAGE="photos/home page/fornt-cover-1.jpg";
 
 const PAINTINGS=[
 {slug:"mother-earth",title:"Mother earth",medium:"Acrylic on canvas",media:["Acrylic"],size:"40 x40 cm",shape:"square",seed:1,print:{price:75,size:"40 x40 cm",edition:30,sold:7},imgs:["photos/mother-earth-1.jpg"],meaning:""},
