@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#141414">
+<title>Page not found | Nak Noy Art Studio</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600&family=Jost:wght@300;400;500&family=Noto+Sans+Khmer:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          studio: {
+            bg: '#141414',
+            fg: '#F3EFE6',
+            mute: '#9A9488',
+            line: '#262626',
+            gold: '#D4AF37',
+            crimson: '#D63426'
+          }
+        },
+        fontFamily: {
+          serif: ['Syne', 'Noto Sans Khmer', 'Helvetica Neue', 'Arial', 'sans-serif'],
+          sans: ['Jost', 'Noto Sans Khmer', 'Helvetica Neue', 'Arial', 'sans-serif'],
+          khmer: ['Noto Sans Khmer', 'Jost', 'sans-serif']
+        }
+      }
+    }
+  }
+</script>
+<style>
+  :root {
+    --bg: #141414;
+    --fg: #F3EFE6;
+    --mute: #9A9488;
+    --line: #262626;
+    --gold: #D4AF37;
+    --crimson: #D63426;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+  }
+
+  html, body {
+    height: 100%;
+    background-color: var(--bg);
+    color: var(--fg);
+  }
+
+  body {
+    padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Smooth architectural vertical stem draw */
+  @keyframes drawStem {
+    0% {
+      transform: scaleY(0);
+      opacity: 0;
+    }
+    100% {
+      transform: scaleY(1);
+      opacity: 1;
+    }
+  }
+
+  .crimson-stem {
+    transform-origin: top center;
+    animation: drawStem 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
+    transform: scaleY(0);
+    opacity: 0;
+  }
+
+  /* Smooth horizontal underline draw */
+  @keyframes drawUnderline {
+    0% {
+      transform: scaleX(0);
+      opacity: 0;
+    }
+    100% {
+      transform: scaleX(1);
+      opacity: 1;
+    }
+  }
+
+  .crimson-rule {
+    transform-origin: center;
+    animation: drawUnderline 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.35s forwards;
+    transform: scaleX(0);
+    opacity: 0;
+  }
+
+  /* Staggered fade-up entrance */
+  @keyframes fadeUp {
+    0% {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-up {
+    opacity: 0;
+    animation: fadeUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .stagger-1 { animation-delay: 0.1s; }
+  .stagger-2 { animation-delay: 0.22s; }
+  .stagger-3 { animation-delay: 0.36s; }
+  .stagger-4 { animation-delay: 0.48s; }
+  .stagger-5 { animation-delay: 0.6s; }
+
+  /* Sharp gallery button transitions */
+  .btn-primary {
+    background-color: var(--fg);
+    color: var(--bg);
+    border: 1px solid var(--fg);
+    transition: background-color 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+                color 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.25s ease;
+  }
+
+  .btn-primary:hover {
+    background-color: var(--crimson);
+    border-color: var(--crimson);
+    color: var(--fg);
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary {
+    background-color: transparent;
+    color: var(--fg);
+    border: 1px solid rgba(243, 239, 230, 0.38);
+    transition: border-color 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+                color 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.25s ease;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--crimson);
+    color: var(--crimson);
+    transform: translateY(-1px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .crimson-stem, .crimson-rule, .animate-fade-up {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+</style>
+</head>
+<body class="font-sans flex flex-col min-h-screen selection:bg-studio-crimson selection:text-studio-fg">
+
+  <!-- Minimalist Architectural Top Bar -->
+  <header class="w-full px-6 sm:px-10 py-6 border-b border-studio-line flex items-center justify-between animate-fade-up stagger-1">
+    <a href="/" class="inline-flex items-center gap-2.5 text-studio-fg no-underline font-serif text-[17px] tracking-[0.04em] transition-colors duration-300 hover:text-studio-gold">
+      <span class="w-1.5 h-1.5 rounded-full bg-studio-crimson inline-block" aria-hidden="true"></span>
+      <span>Nak Noy Art Studio</span>
+    </a>
+    <span class="text-[11px] font-sans uppercase tracking-[0.24em] text-studio-mute select-none">
+      GALLERY <span class="text-studio-crimson mx-1">//</span> 404
+    </span>
+  </header>
+
+  <!-- Spacious Minimalist Centerpiece -->
+  <main class="flex-1 flex flex-col items-center justify-center text-center px-6 py-16 sm:py-24">
+    <div class="w-full max-w-lg mx-auto flex flex-col items-center">
+
+      <!-- Delicate Vertical Vermilion Accent Line -->
+      <div class="crimson-stem w-[1.5px] h-11 bg-studio-crimson mb-7" aria-hidden="true"></div>
+
+      <!-- Crisp 404 Numeral -->
+      <div class="animate-fade-up stagger-2 relative inline-flex items-baseline justify-center">
+        <span class="font-serif font-medium text-[clamp(84px,16vw,156px)] leading-none tracking-[-0.02em] text-studio-fg select-none">
+          404
+        </span>
+        <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-studio-crimson ml-1.5 mb-2 sm:mb-3 inline-block" aria-hidden="true"></span>
+      </div>
+
+      <!-- Thin Horizontal Crimson Underline -->
+      <div class="crimson-rule w-20 h-[1.5px] bg-studio-crimson/90 mt-5 mb-9" aria-hidden="true"></div>
+
+      <!-- Heading -->
+      <h1 class="animate-fade-up stagger-3 font-serif text-[clamp(24px,3.8vw,34px)] font-medium text-studio-fg tracking-[0.01em] leading-snug mb-3.5">
+        This page could not be found
+      </h1>
+
+      <!-- English Subtitle -->
+      <p class="animate-fade-up stagger-4 font-sans text-studio-mute text-[16px] sm:text-[17px] font-normal leading-[1.65] max-w-[440px]">
+        The link may be old or typed wrong. The paintings are just one click away.
+      </p>
+
+      <!-- Khmer Subtitle -->
+      <p class="animate-fade-up stagger-4 font-khmer text-studio-mute/90 text-[15px] sm:text-[16px] mt-2 tracking-wide">
+        រកមិនឃើញទំព័រនេះទេ
+      </p>
+
+      <!-- Sharp Rectangular Action Buttons -->
+      <div class="animate-fade-up stagger-5 flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 w-full sm:w-auto mt-10">
+        <a href="/#paintings" class="btn-primary w-full sm:w-auto px-8 py-4 text-[13px] font-sans font-medium tracking-[0.16em] uppercase no-underline focus-visible:outline-2 focus-visible:outline-studio-crimson focus-visible:outline-offset-4">
+          View paintings
+        </a>
+        <a href="/" class="btn-secondary w-full sm:w-auto px-8 py-4 text-[13px] font-sans font-medium tracking-[0.16em] uppercase no-underline focus-visible:outline-2 focus-visible:outline-studio-crimson focus-visible:outline-offset-4">
+          Home
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+</body>
+</html>

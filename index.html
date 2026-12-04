@@ -132,6 +132,37 @@ footer{background:linear-gradient(135deg,#2B4B73 0%,#1B2C46 55%,#14223A 100%);co
 .fcopy{margin:22px 0 0;font-size:13px;color:inherit;opacity:.7}
 dialog{border:0;padding:0;background:var(--bg);color:var(--fg);width:min(940px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto}
 dialog::backdrop{background:rgba(10,14,22,.6)}
+.xwrap{position:sticky;top:0;height:0;z-index:20}
+.xbtn{position:absolute;top:10px;left:10px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(20,20,20,.78);color:#fff;font:400 22px/1 var(--sans);display:flex;align-items:center;justify-content:center;padding:0 0 2px;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+.xbtn:hover{background:rgba(20,20,20,.95)}
+.xbtn:focus,.xbtn:focus-visible{outline:none;box-shadow:none}
+.strip{padding:56px 0 70px}
+.striphead{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}
+.striphead h2{font-size:clamp(24px,3vw,32px);font-weight:500}
+.sarrows{display:flex;gap:8px;flex:0 0 auto}
+.sarrows button{width:40px;height:40px;border:1px solid var(--fg);background:transparent;color:var(--fg);font:400 22px/1 var(--sans);cursor:pointer;padding:0 0 3px}
+.sarrows button:hover{background:var(--fg);color:var(--bg)}
+.stripscroll{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:16px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--mute) transparent}
+.scard{flex:0 0 auto;scroll-snap-align:start;display:block;text-decoration:none}
+.sart{position:relative;height:300px;aspect-ratio:4/5;background:rgba(127,127,127,.08);overflow:hidden}
+.sart.land{aspect-ratio:5/4}
+.sart.sq{aspect-ratio:1/1}
+.sart img{display:block;width:100%;height:100%;object-fit:contain;-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
+.scard:hover .sart{opacity:.9}
+.scard h3{font-size:17px;margin:12px 0 0;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:760px){.sart{height:240px}.stripscroll{gap:14px}}
+#dlg{width:100%;height:100%;max-width:none;max-height:none;margin:0}
+#dlg .dlg{min-height:100vh;min-height:100dvh;align-items:center}
+#dlg .info{padding:72px 56px 48px}
+#dlg .slide img{max-height:90vh}
+.related{border-top:1px solid var(--line);padding:56px 56px 90px}
+.related h2{font-size:clamp(24px,3vw,32px);font-weight:500;margin-bottom:28px}
+.relrow{margin-bottom:40px}
+.relrow:last-child{margin-bottom:0}
+.relhead{display:flex;justify-content:flex-end;margin-bottom:12px}
+.relhead .sarrows button{width:34px;height:34px;font-size:20px}
+.relrow .sart{height:240px}
+@media (max-width:760px){#dlg .info{padding:28px 24px 36px}.related{padding:40px 24px 70px}.relrow .sart{height:200px}}
 .dlg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .dlg .art{align-self:start}
 .dlg .art,.dlg .art.land,.dlg .art.sq{aspect-ratio:auto;height:auto;background:transparent}
@@ -174,6 +205,15 @@ html[lang="km"] h1,html[lang="km"] h2,html[lang="km"] .btn,html[lang="km"] .sold
 html[lang="km"] body{line-height:1.9}
 .art.hero-img{aspect-ratio:21/9;max-height:540px;margin-bottom:0}
 @media (max-width:760px){.art.hero-img{aspect-ratio:4/3}}
+.art.canzoom{cursor:zoom-in}
+.zoomhint{position:absolute;top:12px;right:12px;z-index:4;width:40px;height:40px;border-radius:50%;background:rgba(20,20,20,.78);color:#fff;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s;pointer-events:none}
+.art.canzoom:hover .zoomhint,.art.canzoom:focus-within .zoomhint{opacity:1}
+@media (hover:none){.art.canzoom .zoomhint{opacity:1}}
+#zoomDlg{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#0d0d0d;overflow:auto}
+#zoomDlg .zstage{min-height:100%;display:flex;align-items:center;justify-content:center}
+#zoomDlg img{display:block;max-width:100%;max-height:100vh;max-height:100dvh;width:auto;height:auto;object-fit:contain;cursor:zoom-in;-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
+#zoomDlg.zoomed .zstage{display:block}
+#zoomDlg.zoomed img{max-width:none;max-height:none;min-width:200vw;cursor:zoom-out}
 .soldtag{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:11px 0 10px;text-align:center;background:rgba(255,255,255,.9);color:#C0261D;font:500 17px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase}
 #cartDlg{width:min(560px,calc(100% - 24px))}
 .ci{display:flex;justify-content:space-between;gap:20px;padding:18px 0;border-top:1px solid var(--line)}
@@ -195,7 +235,10 @@ html[lang="km"] body{line-height:1.9}
       <p class="lead" data-i18n="h_lead">Born and raised in Siem Reap, Noy turns the people and nature around him into dreamlike worlds of figures, leaves and flowers.</p>
       <a class="btn solid" href="#paintings" data-i18n="h_view">View the paintings</a><a class="btn" href="#artist" data-i18n="h_meet">Meet the artist</a>
     </header>
-    <div class="art hero-img" id="homeImg"></div>
+    <section class="strip" aria-labelledby="stripTitle">
+      <div class="striphead"><h2 id="stripTitle" data-i18n="s_title">All the paintings</h2><div class="sarrows"><button type="button" id="sPrev" aria-label="Scroll left">&lsaquo;</button><button type="button" id="sNext" aria-label="Scroll right">&rsaquo;</button></div></div>
+      <div class="stripscroll" id="stripScroll"></div>
+    </section>
     <section class="insp">
       <h2 data-i18n="i_title">What the paintings are inspired by, and why he makes them</h2>
       <div class="row"><h3 data-i18n="i1h">His mother and sister</h3><p data-i18n="i1p">Noy has watched his mother work hard her whole life out of love for the family. He paints her story as a way of saying thank you. His younger sister is part of it too: her drawings are what first made him want to draw.</p></div>
@@ -262,6 +305,7 @@ html[lang="km"] body{line-height:1.9}
 <footer><div class="wrap"><p class="fcta" data-i18n="f_cta">Interested in a painting? Get in touch.</p><div class="fcontact"><div><span class="fname">Nak Noy Art Studio</span><span data-i18n="c_loc">Siem Reap, Cambodia</span></div><div class="flinks" id="fLinks"></div></div><p class="fcopy" data-i18n="f_text">© Nak Noy Art Studio. All artwork is copyrighted and may not be copied or reused without permission. </p></div></footer>
 <dialog id="dlg" aria-labelledby="dTitle"></dialog>
 <dialog id="cartDlg" aria-labelledby="cTitle"></dialog>
+<dialog id="zoomDlg" aria-label="Zoom"><div class="xwrap"><button class="xbtn" type="button" id="xZoomBtn" aria-label="Close">&times;</button></div><div class="zstage" id="zstage"><img id="zimg" alt=""></div></dialog>
 
 <script>
 const ORDER_FORM={url:"https://api.web3forms.com/submit",key:""};
@@ -371,6 +415,7 @@ cart_note:"បំពេញព័ត៌មានរបស់អ្នក ហើ�
 "Send by":"ផ្ញើតាម","text message":"សារ SMS",email:"អ៊ីមែល","Copy message":"ចម្លងសារ",Remove:"ដកចេញ",
 hello:"សួស្តី ណាក់ ណយ ខ្ញុំចង់ទិញ៖",myname:"ឈ្មោះខ្ញុំ",pay:"សូមប្រាប់ខ្ញុំពីរបៀបទូទាត់។",subject:"សំណើបញ្ជាទិញពីគេហទំព័រ Nak Noy Art Studio"}};
 
+T.en.s_title="All the paintings";T.en.rel_title="Related paintings";T.km.rel_title="គំនូរផ្សេងទៀត";T.km.s_title="គំនូរទាំងអស់";
 const t=k=>(T[LANG]&&T[LANG][k])||T.en[k]||k;
 const ttl=p=>LANG==="km"&&p.titleKm?p.titleKm:p.title;
 
@@ -385,7 +430,7 @@ function applyLang(){
   document.querySelectorAll("[data-i18n-ph]").forEach(el=>{el.placeholder=t(el.dataset.i18nPh);});
   document.querySelectorAll(".f[data-k]").forEach(b=>{b.textContent=t(b.dataset.k);});
   document.getElementById("langBtn").textContent=LANG==="km"?"EN":"ខ្មែរ";
-  saveCart();render();if(cartDlg.open)drawCart();drawFooter();
+  saveCart();render();renderStrip();if(cartDlg.open)drawCart();drawFooter();
   if(dlg.open && location.hash.startsWith("#painting/")){
     openItem(location.hash.slice("#painting/".length));
   }
@@ -466,6 +511,41 @@ function openNotFound(){
   if(!dlg.open)dlg.showModal();
 }
 
+function relatedHTML(cur){
+  const mine=mediaOf(cur);
+  const pool=PAINTINGS.filter(q=>q!==cur&&((q.imgs&&q.imgs.length)||q.img));
+  const same=pool.filter(q=>mediaOf(q).some(m=>mine.includes(m)));
+  const rest=pool.filter(q=>!same.includes(q));
+  const rows=[same,rest].filter(r=>r.length);
+  if(!rows.length)return"";
+  return `<section class="related" aria-labelledby="relTitle"><h2 id="relTitle">${t("rel_title")}</h2>${rows.map(list=>`<div class="relrow"><div class="relhead"><div class="sarrows"><button type="button" class="rarrow" data-dir="-1" aria-label="Scroll left">&lsaquo;</button><button type="button" class="rarrow" data-dir="1" aria-label="Scroll right">&rsaquo;</button></div></div><div class="stripscroll">${list.map(q=>{
+    const it=ITEMS.find(x=>x.p===q);if(!it)return"";
+    return `<a class="scard" href="${itemUrl(it)}" aria-label="${esc(ttl(q))}"><div class="sart${q.shape==="landscape"?" land":q.shape==="square"?" sq":""}">${slidesOf(q)[0]}${soldTag(q,it.k)}</div><h3>${esc(ttl(q))}</h3></a>`;
+  }).join("")}</div></div>`).join("")}</section>`;
+}
+dlg.addEventListener("click",e=>{
+  const b=e.target.closest(".rarrow");if(!b)return;
+  const sc=b.closest(".relrow").querySelector(".stripscroll");
+  sc.scrollBy({left:b.dataset.dir*Math.max(240,sc.clientWidth*.8),behavior:(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)?"auto":"smooth"});
+});
+
+const zoomDlg=document.getElementById("zoomDlg"),zimg=document.getElementById("zimg");
+function openZoom(src,alt){
+  zoomDlg.classList.remove("zoomed");zimg.src=src;zimg.alt=alt||"";
+  if(!zoomDlg.open)zoomDlg.showModal();
+  zoomDlg.scrollTop=0;zoomDlg.scrollLeft=0;
+}
+zimg.addEventListener("click",e=>{
+  const r=zimg.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;
+  zoomDlg.classList.toggle("zoomed");
+  if(zoomDlg.classList.contains("zoomed")){
+    zoomDlg.scrollLeft=fx*zimg.offsetWidth-zoomDlg.clientWidth/2;
+    zoomDlg.scrollTop=fy*zimg.offsetHeight-zoomDlg.clientHeight/2;
+  }
+});
+document.getElementById("xZoomBtn").onclick=()=>zoomDlg.close();
+zoomDlg.addEventListener("click",e=>{if(e.target===zoomDlg||e.target.id==="zstage")zoomDlg.close();});
+
 function openItem(slugKey) {
   const it = ITEMS.find(x => (x.p.slug + (x.k === "o" ? "-original" : "-print")) === slugKey);
   if (!it) return false;
@@ -477,7 +557,7 @@ function openItem(slugKey) {
   const inCart = !!cart[cartKey];
   const shareUrl = new URL(itemUrl(it), location.href).href;
 
-  dlg.innerHTML = `<div class="dlg">
+  dlg.innerHTML = `<div class="xwrap"><button class="xbtn" type="button" id="xDlgBtn" aria-label="${t("Close")}">&times;</button></div><div class="dlg">
     ${artBox(p, true, it.k)}
     <div class="info">
       <div class="st ${st}">${o ? STATUS[st] : (st === "available" ? leftText(p) : t("Sold out"))}</div>
@@ -487,9 +567,9 @@ function openItem(slugKey) {
         <dt>${t("Type")}</dt><dd>${t(o ? "Original" : "Print")}</dd>
         <dt>${t("Medium")}</dt><dd>${mt(p)}</dd>
         <dt>${t("Size")}</dt><dd>${esc(o ? p.size : (p.print.size || p.size))}</dd>
-        ${o ? `<dt>${t("Certificate")}</dt><dd>${t("Included with the original")}</dd>` : ""}
+        ${o ? `<dt>${t("Certificate")}</dt><dd>${t("Included with the original authentication")}</dd>` : ""}
       </dl>
-      <h3>${t("Meaning")}</h3>
+      <h3>${t("Meaning")}</h3> 
       <p style="color:var(--mute);margin-bottom:24px">${esc(LANG === "km" && p.meaningKm ? p.meaningKm : p.meaning)}</p>
       <div>
         ${canBuy ? `<button class="btn solid" type="button" id="addCartBtn">${t(inCart ? "In your cart" : "Add to cart")}</button>` : ""}
@@ -500,9 +580,14 @@ function openItem(slugKey) {
         <button class="f" type="button" id="copyLinkBtn">${t("Copy link")}</button>
       </div>
     </div>
-  </div>`;
+  </div>${relatedHTML(p)}`;
 
   const art = dlg.querySelector(".art");
+  art.addEventListener("click", e => {
+    if (!art.classList.contains("canzoom") || e.target.closest(".gnav")) return;
+    const im = art.querySelectorAll(".slide img")[+art.dataset.i];
+    if (im) openZoom(im.currentSrc || im.src, im.alt);
+  });
   const prev = dlg.querySelector(".prev"), next = dlg.querySelector(".next");
   if (prev) prev.onclick = () => setSlide(art, +art.dataset.i - 1);
   if (next) next.onclick = () => setSlide(art, +art.dataset.i + 1);
@@ -522,7 +607,9 @@ function openItem(slugKey) {
   };
 
   dlg.querySelector("#closeDlgBtn").onclick = () => dlg.close();
+  dlg.querySelector("#xDlgBtn").onclick = () => dlg.close();
   if (!dlg.open) dlg.showModal();
+  dlg.scrollTop = 0;
   return true;
 }
 
@@ -653,9 +740,24 @@ function slidesOf(p){
 }
 
 function artBox(p,big,k){
-  const sl=slidesOf(p),n=sl.length;
-  return `<div class="art${p.shape==="landscape"?" land":p.shape==="square"?" sq":""}" data-n="${n}" data-i="0"><div class="track">${sl.map(h=>`<div class="slide">${h}</div>`).join("")}</div>${soldTag(p,k)}${n>1?`<div class="dots">${sl.map((_,i)=>`<i${i?"":' class="on"'}></i>`).join("")}</div>`:""}${big&&n>1?`<button class="gnav prev" type="button" aria-label="Previous photo">‹</button><button class="gnav next" type="button" aria-label="Next photo">›</button>`:""}</div>`;
+  const sl=slidesOf(p),n=sl.length,zm=big&&((p.imgs&&p.imgs.length)||p.img);
+  return `<div class="art${p.shape==="landscape"?" land":p.shape==="square"?" sq":""}${zm?" canzoom":""}" data-n="${n}" data-i="0">${zm?'<span class="zoomhint" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/></svg></span>':""}<div class="track">${sl.map(h=>`<div class="slide">${h}</div>`).join("")}</div>${soldTag(p,k)}${n>1?`<div class="dots">${sl.map((_,i)=>`<i${i?"":' class="on"'}></i>`).join("")}</div>`:""}${big&&n>1?`<button class="gnav prev" type="button" aria-label="Previous photo">‹</button><button class="gnav next" type="button" aria-label="Next photo">›</button>`:""}</div>`;
 }
+
+function renderStrip(){
+  const box=document.getElementById("stripScroll");if(!box)return;const keep=box.scrollLeft;
+  box.innerHTML=PAINTINGS.filter(p=>(p.imgs&&p.imgs.length)||p.img).map(p=>{
+    const it=ITEMS.find(x=>x.p===p);if(!it)return"";
+    return `<a class="scard" href="${itemUrl(it)}" aria-label="${esc(ttl(p))}"><div class="sart${p.shape==="landscape"?" land":p.shape==="square"?" sq":""}">${slidesOf(p)[0]}${soldTag(p,it.k)}</div><h3>${esc(ttl(p))}</h3></a>`;
+  }).join("");
+  box.scrollLeft=keep;
+}
+(function(){
+  const box=document.getElementById("stripScroll");
+  const by=d=>box.scrollBy({left:d*Math.max(240,box.clientWidth*.8),behavior:(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)?"auto":"smooth"});
+  document.getElementById("sPrev").onclick=()=>by(-1);
+  document.getElementById("sNext").onclick=()=>by(1);
+})();
 
 function setSlide(art,i){
   const n=+art.dataset.n;i=((i%n)+n)%n;art.dataset.i=i;
@@ -681,7 +783,7 @@ document.getElementById("fBtn").addEventListener("click",()=>{const p=document.g
 document.getElementById("fClear").addEventListener("click",()=>{state.type="All";state.medium="All";state.onlyAvail=false;state.shown=24;
   document.querySelectorAll(".f[data-g]").forEach(b=>{const g=b.dataset.g;b.setAttribute("aria-pressed",String(g==="onlyAvail"?false:b.dataset.k==="All"));});render();});
 
-document.addEventListener("contextmenu",e=>{if(e.target.closest(".art,.portrait,.herobg"))e.preventDefault();});
+document.addEventListener("contextmenu",e=>{if(e.target.closest(".art,.sart,.rart,.portrait,.herobg,#zoomDlg"))e.preventDefault();});
 document.addEventListener("dragstart",e=>{if(e.target.tagName==="IMG")e.preventDefault();});
 
 const PAGES=["home","paintings","artist","questions","contact"];
@@ -713,7 +815,6 @@ document.addEventListener("click",e=>{
 });
 window.addEventListener("scroll",()=>document.body.classList.toggle("scrolled",window.scrollY>8),{passive:true});
 window.addEventListener("popstate",()=>show(location.hash.slice(1)));
-document.getElementById("homeImg").innerHTML=HOME_IMAGE?`<img draggable="false" loading="lazy" decoding="async" src="${HOME_IMAGE}" alt="A painting by Nak Noy" style="width:100%;height:100%;object-fit:cover;display:block">`:artSVG({medium:"Acrylic",seed:7,shape:"landscape",title:"Painted landscape"});
 document.getElementById("heroBg").innerHTML=HERO_IMAGE?`<img draggable="false" fetchpriority="high" src="${HERO_IMAGE}" alt="">`:artSVG({medium:"Acrylic",seed:21,shape:"landscape",title:"Painted landscape"});
 {const list=ARTIST_PHOTOS.length?ARTIST_PHOTOS:(ARTIST_PHOTO?[ARTIST_PHOTO]:[]);if(list.length)buildArtistGallery(list);}
 applyLang();
@@ -721,4 +822,3 @@ show(location.hash.slice(1));
 </script>
 </body>
 </html>
-Thamix test sin kom toun yy
