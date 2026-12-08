@@ -20,11 +20,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=Jost:wght@400;500&family=Noto+Sans+Khmer:wght@400;500&family=Noto+Serif+Khmer:wght@300;400&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#141414;--fg:#F3EFE6;--mute:#A39E92;--line:#2A2A2A;--accent:#D4AF37;--ok:#7FC99B;--hold:#E5B54E;
+:root{--bg:#29062a;--fg:#F3EFE6;--mute:#A39E92;--line:#2A2A2A;--accent:#D4AF37;--ok:#7FC99B;--hold:#E5B54E;
 --serif:'Syne','Noto Sans Khmer','Helvetica Neue',Arial,sans-serif;--sans:'Jost','Noto Sans Khmer','Helvetica Neue',Arial,sans-serif;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141414;--fg:#F3EFE6;--mute:#A39E92;--line:#2A2A2A;--accent:#D4AF37;--ok:#7FC99B;--hold:#E5B54E}}
-:root[data-theme="dark"]{--bg:#141414;--fg:#F3EFE6;--mute:#A39E92;--line:#2A2A2A;--accent:#D4AF37;--ok:#7FC99B;--hold:#E5B54E}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#29062a;--fg:#F3EFE6;--mute:#A39E92;--line:#2A2A2A;--accent:#D4AF37;--ok:#7FC99B;--hold:#E5B54E}}
+:root[data-theme="dark"]{--bg:#29062a;--fg:#F3EFE6;--mute:#A39E92;--line:#2A2A2A;--accent:#D4AF37;--ok:#7FC99B;--hold:#E5B54E}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.75 var(--sans)}
@@ -33,7 +33,7 @@ a{color:inherit}
 :focus-visible{outline:none}
 a:focus-visible{outline:1.5px solid var(--accent);outline-offset:3px}
 [data-view][hidden]{display:none}
-.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+.wrap{max-width:1360px;margin:0 auto;padding:0 clamp(16px,2.5vw,32px)}
 h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;line-height:1.12}
 p{margin:0 0 1em}
 nav{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid transparent;display:flex;justify-content:space-between;align-items:baseline;gap:12px 36px;flex-wrap:wrap;padding:24px 0 20px}
@@ -46,15 +46,16 @@ body.scrolled nav{border-bottom-color:var(--line)}
 .btn{display:inline-block;font:500 15px/1 var(--sans);letter-spacing:.02em;padding:16px 30px;border:1px solid var(--fg);background:transparent;color:var(--fg);text-decoration:none;cursor:pointer;margin:0 10px 10px 0}
 .btn.solid{background:var(--fg);color:var(--bg)}
 .btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
-.hero{position:relative;overflow:hidden;padding:120px 56px 100px;color:#fff}
+.hero{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;width:100%;aspect-ratio:16/9;min-height:420px;max-height:700px;margin:0 auto;padding:44px 40px 56px;color:#fff}
+.hero-actions{display:flex;flex-wrap:wrap}
 .herobg{position:absolute;inset:0;z-index:0}
 .herobg svg,.herobg img{display:block;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none;user-select:none}
-.herobg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,12,18,.8) 0%,rgba(8,12,18,.52) 55%,rgba(8,12,18,.24) 100%)}
+.herobg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,18,.72) 0%,rgba(8,12,18,.3) 40%,rgba(8,12,18,.3) 65%,rgba(8,12,18,.72) 100%)}
 .hero>*:not(.herobg){position:relative;z-index:2}
 .hero .btn{color:#fff;border-color:#fff}
 .hero .btn.solid{background:#fff;color:#14171C}
 .hero .btn.solid{background:#E5B54E;color:#141414;border-color:#E5B54E}
-.hero h1{font-size:clamp(30px,4.6vw,58px);font-weight:500;letter-spacing:-.01em;line-height:1.12;max-width:15em;margin-bottom:26px;color:#fff}
+.hero h1{font-size:clamp(28px,4vw,44px);font-weight:500;letter-spacing:-.01em;line-height:1.15;max-width:15em;margin:0;color:#fff}
 .hero p.lead{max-width:30em;color:rgba(255,255,255,.92);font-size:18px;line-height:1.7;margin-bottom:34px}
 .insp{border-top:1px solid var(--line);padding:80px 0 20px}
 .insp>h2{font-size:clamp(28px,3.8vw,42px);font-weight:500;margin-bottom:44px;max-width:14em}
@@ -121,14 +122,17 @@ details p{margin:12px 0 0;color:var(--mute);max-width:38em}
 .contact li{display:flex;gap:20px;padding:16px 0;border-top:1px solid var(--line)}
 .contact li:last-child{border-bottom:1px solid var(--line)}
 .contact li span{min-width:110px;color:var(--mute)}
-footer{background:linear-gradient(135deg,#2B4B73 0%,#1B2C46 55%,#14223A 100%);color:#E8EEF6;margin-top:40px;padding:60px 0 38px;font-size:14px}
+.cgallery{display:flex;gap:16px;max-width:36em;margin-top:40px}
+.cphoto{flex:1 1 0;min-width:0;aspect-ratio:3/2;background:rgba(127,127,127,.14);overflow:hidden}
+.cphoto img{display:block;width:100%;height:100%;object-fit:cover}
+footer{background:linear-gradient(135deg,#4A1650 0%,#380B3C 55%,#29062a 100%);color:#F3EFE6;margin-top:40px;padding:60px 0 38px;font-size:14px}
 .fcta{font:500 clamp(26px,3.6vw,36px)/1.2 var(--serif);margin:0 0 32px;max-width:20em;color:#fff}
-.fcontact{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:22px 32px;padding-bottom:34px;border-bottom:1px solid rgba(157,184,217,.35)}
+.fcontact{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:22px 32px;padding-bottom:34px;border-bottom:1px solid rgba(214,170,222,.35)}
 .fname{display:block;font:500 20px/1.25 var(--serif);color:inherit;margin-bottom:3px}
 .fname+*{opacity:.8}
 .flinks{display:flex;flex-wrap:wrap;gap:12px}
-.flinks a{color:inherit;text-decoration:none;border:1px solid rgba(232,238,246,.6);padding:13px 26px;font-size:15px;font-weight:500;line-height:1}
-.flinks a:hover,.flinks a:focus-visible{background:rgba(157,184,217,.2);border-color:#9DB8D9;color:#fff}
+.flinks a{color:inherit;text-decoration:none;border:1px solid rgba(243,239,230,.6);padding:13px 26px;font-size:15px;font-weight:500;line-height:1}
+.flinks a:hover,.flinks a:focus-visible{background:rgba(214,170,222,.2);border-color:#D6AADE;color:#fff}
 .fcopy{margin:22px 0 0;font-size:13px;color:inherit;opacity:.7}
 dialog{border:0;padding:0;background:var(--bg);color:var(--fg);width:min(940px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto}
 dialog::backdrop{background:rgba(10,14,22,.6)}
@@ -219,7 +223,7 @@ html[lang="km"] body{line-height:1.9}
 .ci{display:flex;justify-content:space-between;gap:20px;padding:18px 0;border-top:1px solid var(--line)}
 .qty{margin-top:8px;font-size:15px;display:inline-flex;gap:14px;align-items:center}
 .qty button{width:32px;height:32px;border:1px solid var(--line);background:none;color:var(--fg);font:inherit;cursor:pointer}
-@media (max-width:760px){.row,.about,.dlg{grid-template-columns:1fr}.hero{padding:72px 24px 56px}.links{flex-wrap:wrap;gap:4px 20px}.info{padding:26px}}
+@media (max-width:760px){.row,.about,.dlg{grid-template-columns:1fr}.hero{padding:32px 24px 40px}.links{flex-wrap:wrap;gap:4px 20px}.info{padding:26px}}
 </style>
 </head>
 <body>
@@ -231,20 +235,18 @@ html[lang="km"] body{line-height:1.9}
 
   <div id="home" data-view="home">
     <header class="hero"><div class="herobg" id="heroBg"></div>
-      <h1 data-i18n="h_title">Noy paints for the women who carry everything, and for the world they live in.</h1>
-      <p class="lead" data-i18n="h_lead">Born and raised in Siem Reap, Noy turns the people and nature around him into dreamlike worlds of figures, leaves and flowers.</p>
-      <a class="btn solid" href="#paintings" data-i18n="h_view">View the paintings</a><a class="btn" href="#artist" data-i18n="h_meet">Meet the artist</a>
+      <h1 data-i18n="h_title">I paint the voices of hope with symbolic storytelling.</h1>
+      
+      <div class="hero-actions"><a class="btn solid" href="#paintings" data-i18n="h_view">View the paintings</a><a class="btn" href="#artist" data-i18n="h_meet">Meet the artist</a></div>
     </header>
     <section class="strip" aria-labelledby="stripTitle">
       <div class="striphead"><h2 id="stripTitle" data-i18n="s_title">All the paintings</h2><div class="sarrows"><button type="button" id="sPrev" aria-label="Scroll left">&lsaquo;</button><button type="button" id="sNext" aria-label="Scroll right">&rsaquo;</button></div></div>
       <div class="stripscroll" id="stripScroll"></div>
     </section>
     <section class="insp">
-      <h2 data-i18n="i_title">What the paintings are inspired by, and why he makes them</h2>
-      <div class="row"><h3 data-i18n="i1h">His mother and sister</h3><p data-i18n="i1p">Noy has watched his mother work hard her whole life out of love for the family. He paints her story as a way of saying thank you. His younger sister is part of it too: her drawings are what first made him want to draw.</p></div>
-      <div class="row"><h3 data-i18n="i2h">Strong Khmer women</h3><p data-i18n="i2p">The women in his paintings come from the resilient Khmer women around him. He also paints a question: how does society see girls and women, and how does it show them? Art gives him a place to say what he thinks.</p></div>
-      <div class="row"><h3 data-i18n="i3h">Nature and Mother Earth</h3><p data-i18n="i3p">Figures grow together with leaves, flowers and patterns from nature. In Mother Earth, a painting two metres square, the earth is a kind and watchful presence, like the women who look after us.</p></div>
-      <div class="row"><h3 data-i18n="i4h">Imagination</h3><p data-i18n="i4p">His style comes from a vivid imagination. The worlds he paints are dreamlike, mostly in blues and greens, and they invite you to step out of everyday life for a moment.</p></div>
+      <h2 data-i18n="i_title">My inspiration</h2>
+      <div class="row"><h3 data-i18n="i1h"></h3><p data-i18n="i1p">Every brushstroke I make carries the legacy of the women who raised me. My mother and sisters are my greatest inspirations as an artist. Their strength, independence, and devotion paved the way for my journey to create my artworks centered on female empowerment. I still vividly remembered my first visit to Angkor Wat, where I fell in love with the tiny, intricate carvings etched into the temple walls.  I adapted my art style similar to my ancestors by mimicking nature elements like flowers, vines, leaves and natural gemstones. Most of my pieces establish directly from my imagination, usually beginning as small sketches before evolving on the canvas. The stories are based mainly on family connections, Cambodian culture, and raising awareness for endangered wildlife, while frequently returning to favorite themes like Mother Earth and mythical Khmer goddesses. As a self-taught artist, every experiment with different styles and materials teaches me something new. It’s allowing me to bridge between traditional Khmer spirit with a contemporary voice. </p></div>
+      
     </section>
     <p class="closing" data-i18n="closing">Every painting in the studio has its own story. You can read it beside the work.</p>
   </div>
@@ -266,7 +268,7 @@ html[lang="km"] body{line-height:1.9}
   </main>
 
   <section class="band" id="artist" data-view="artist" hidden>
-    <h1 class="page-title" data-i18n="a_title">The artist</h1>
+    <h1 class="page-title" data-i18n="a_title">Artist</h1>
     <div class="about">
       <div class="portrait" id="artistPhoto">Artist photo goes here</div>
       <div>
@@ -281,12 +283,12 @@ html[lang="km"] body{line-height:1.9}
 
   <section class="band" id="questions" data-view="questions" hidden>
     <h1 class="page-title" data-i18n="q_title">Questions about us</h1>
-    <details><summary data-i18n="q1">What is an original painting?</summary><p data-i18n="r1">An original is the painting Noy made by hand. Only one exists. When it is sold, its status changes to Sold and it does not come back.</p></details>
-    <details><summary data-i18n="q2">Does an original come with a certificate?</summary><p data-i18n="r2">Yes. Every original is sold together with a certificate.</p></details>
-    <details><summary data-i18n="q3">What is a print?</summary><p data-i18n="r3">A print is a limited-edition reproduction of one of Noy's paintings. Originals and prints are listed separately: each has its own page, price and status. Each print edition has a fixed number of prints, and its page shows how many are sold and how many remain. When the last print is sold, it shows Sold out.</p></details>
-    <details><summary data-i18n="q4">What is the difference between ink and acrylic?</summary><p data-i18n="r4">Ink paintings are built from lines, dark shapes and soft washes of shade. Acrylic paintings use paint in layers of colour. Both can be an original or a print.</p></details>
-    <details><summary data-i18n="q5">How do I know if a painting is still available?</summary><p data-i18n="r5">Every painting shows one of three labels: Available, Reserved or Sold. Reserved means someone has asked to buy it and the studio is holding it for them. If you are unsure, send a message and ask.</p></details>
-    <details><summary data-i18n="q6">How do I buy a painting?</summary><p data-i18n="r6">Open a painting to see its own page with the price and availability. Add the original or the print to your cart, or press Order to message the studio. The message names the painting and whether you want the original or the print, so you do not need to type anything. The studio will confirm the price, payment and delivery with you.</p></details>
+    <details><summary data-i18n="q1">What is an original painting?</summary><p data-i18n="r1">An original painting is a unique traditional one-of-a-kind artwork hand painted directly by me.</p></details>
+    <details><summary data-i18n="q2">Does an original come with a certificate?</summary><p data-i18n="r2">Yes, all original artworks are sold together with its own certificate of authenticity.</p></details>
+    <details><summary data-i18n="q3">What is a print?</summary><p data-i18n="r3">A print is a limited-edition reproduction of one of my paintings. Originals and prints are listed separately, each has its own page, price and status. Each print edition has a fixed number of prints, and its page shows how many are sold and how many remain. When the last print is sold, it shows Sold out.</p></details>
+    <details><summary data-i18n="q4">Is oversea shipping available?</summary><p data-i18n="r4">	Yes, I have shipped my artworks all over the world throughout my local post office.</p></details>
+    <details><summary data-i18n="q5">How do I know if a painting is still available?</summary><p data-i18n="r5">Every painting shows one of three labels: Available, Reserved or Sold. Reserved means someone has asked to buy it and the studio is holding it for them. If you are unsure, send me a message.</p></details>
+    <details><summary data-i18n="q6">How do I buy a painting?</summary><p data-i18n="r6">Open a painting to see its own page with the price and availability. Add the original or the print to your cart, or press Order to message the studio. The message names the painting and whether you want the original or the print, so you do not need to type anything. I will confirm the price, payment and delivery with you.</p></details>
   </section>
 
   <section class="band contact" id="contact" data-view="contact" hidden>
@@ -300,6 +302,11 @@ html[lang="km"] body{line-height:1.9}
       <li><span>Instagram</span><a href="https://www.instagram.com/nak.noy/" target="_blank" rel="noopener noreferrer">@Nak Noy</a></li>
       <li><span data-i18n="c_studio">Studio</span><a href="https://maps.app.goo.gl/31K6YDLyLnqFvtbc6" target="_blank" rel="noopener noreferrer" data-i18n="c_loc">Siem Reap, Cambodia</a></li>
     </ul>
+    <div class="cgallery">
+      <!-- To add a photo, put it inside a box like this: <img src="photos/your-image.jpg" alt="Nak Noy studio"> -->
+      <div class="cphoto"><img src="photos/studio-1.jpg" alt="Nak Noy studio"></div>
+      <div class="cphoto"><img src="photos/studio-2.jpg" alt="Nak Noy studio"></div>
+    </div>
   </section>
 </div>
 <footer><div class="wrap"><p class="fcta" data-i18n="f_cta">Interested in a painting? Get in touch.</p><div class="fcontact"><div><span class="fname">Nak Noy Art Studio</span><span data-i18n="c_loc">Siem Reap, Cambodia</span></div><div class="flinks" id="fLinks"></div></div><p class="fcopy" data-i18n="f_text">© Nak Noy Art Studio. All artwork is copyrighted and may not be copied or reused without permission. </p></div></footer>
@@ -312,55 +319,55 @@ const ORDER_FORM={url:"https://api.web3forms.com/submit",key:""};
 const CHANNELS={whatsapp:"85515323960",telegram:"",messenger:"naknoy.art",sms:"+85515323960",email:"naknoy18@gmail.com"};
 
 const ARTIST_PHOTO="";
-const ARTIST_PHOTOS=["photos/26-selfportraid-1.jpg"];
+const ARTIST_PHOTOS=["photos/26-selfportraid-1.jpg","photos/Artist-2.jpg"];
 const HOME_IMAGE="photos/home page/front-cover-2.jpg";
-const HERO_IMAGE="photos/home page/fornt-cover-1.jpg";
+const HERO_IMAGE="photos/home_page_hero.jpg";
 
 const PAINTINGS=[
-{slug:"mother-earth",title:"Mother earth",medium:"Acrylic on canvas",media:["Acrylic"],size:"40 x40 cm",shape:"square",seed:1,print:{price:75,size:"40 x40 cm",edition:30,sold:7},imgs:["photos/mother-earth-1.jpg"],meaning:""},
-{slug:"a-girl-with-a-giant-ibis",title:"A Girl with a giant ibis",medium:"Acrylic on canvas",media:["Acrylic"],size:"100 x 120 cm",shape:"portrait",seed:2,print:{price:170,size:"100 x 120 cm",edition:30,sold:1},imgs:["photos/a-girl-with-a-giant-ibis-1.jpg"],meaning:""},
-{slug:"romdule",title:"Romdule",medium:"Acrylic on canvas",media:["Acrylic"],size:"50 x 50 cm",shape:"square",seed:3,print:{price:75,size:"50 x 50 cm",edition:30,sold:6},imgs:["photos/Romdule-1.jpg",],meaning:""},
-{slug:"love-heals",title:"Love Heals",medium:"Acrylic on canvas",media:["Acrylic"],size:"40 x40 cm",shape:"square",seed:4,print:{price:75,size:"40 x40 cm",edition:30,sold:9},imgs:["photos/love-heals-1.jpg"],meaning:""},
-{slug:"butterfly-pea",title:"Butterfly pea",medium:"Acrylic on canvas",media:["Acrylic"],size:"50 x 50 cm",shape:"square",seed:5,print:{price:75,size:"50 x 50 cm",edition:30,sold:5},imgs:["photos/butterfly-pea-1.jpg"],meaning:""},
-{slug:"goddest-soma",title:"Goddest SOMA",medium:"Acrylic on canvas",media:["Acrylic"],size:"40 x 50 cm",shape:"portrait",seed:6,print:{price:120,size:"40 x 50 cm",edition:30,sold:1},imgs:["photos/queen-soma-1.jpg"],meaning:""},
-{slug:"crossing-the-river-of-hope",title:"Crossing the river of hope",medium:"Acrylic on canvas",media:["Acrylic"],size:"52.7 x 70cm",shape:"portrait",seed:7,print:{price:200,size:"52.7 x 70cm",edition:30,sold:0},imgs:["photos/crossing-the-river-of-hope-1.jpg"],meaning:""},
-{slug:"reaching-for-the-lights",title:"Reaching for the lights",medium:"Acrylic on canvas",media:["Acrylic"],size:"100 x 120 cm",shape:"portrait",seed:8,original:{price:2500,status:"available"},imgs:["photos/Reaching-for.jpg"],meaning:""},
-{slug:"tribe",title:"Tribe",medium:"Acrylic on canvas",media:["Acrylic"],size:"100 x 120 cm",shape:"portrait",seed:9,original:{price:2500,status:"available"},imgs:["photos/tribe-1.jpg"],meaning:""},
-{slug:"hometown",title:"Hometown",medium:"Ink and watercolor on paper",media:["Ink","Watercolor"],size:"37.5 x 55 cm",shape:"portrait",seed:10,print:{price:900,size:"37.5 x 55 cm",edition:null,sold:0},imgs:["photos/hometown-1.jpg"],meaning:""},
-{slug:"a-tender-shield",title:"A tender shield",medium:"Acrylic on canvas",media:["Acrylic"],size:"50 x 70 cm",shape:"portrait",seed:11,original:{price:1200,status:"available"},imgs:["photos/a-tender-shield-1.jpg"],meaning:""},
-{slug:"flourish",title:"Flourish",medium:"Acrylic on canvas",media:["Acrylic"],size:"37.5 x 55 cm",shape:"portrait",seed:12,print:{price:900,size:"37.5 x 55 cm",edition:null,sold:0},imgs:["photos/flourish-1.jpg"],meaning:""},
-{slug:"the-morning-ritule",title:"The Morning Ritule",medium:"Acrylic on canvas",media:["Acrylic"],size:"100 x 120 cm",shape:"portrait",seed:13,original:{price:2500,status:"available"},imgs:["photos/moring-ritual-1.jpg"],meaning:""},
-{slug:"herstory",title:"Herstory",medium:"Ink on paper",media:["Ink"],size:"50 x 70 cm",shape:"portrait",seed:14,print:{price:170,size:"50 x 70 cm",edition:30,sold:1},imgs:["photos/herstory-ink-1.jpg"],meaning:""},
-{slug:"rumor",title:"Rumor",medium:"Acrylic on canvas",media:["Acrylic"],size:"100 x 100 cm",shape:"square",seed:15,original:{price:2000,status:"available"},imgs:["photos/rumor-1.jpg"],meaning:""},
-{slug:"mother-nature-and-her-creation",title:"Mother nature and her creation",medium:"Acrylic on canvas",media:["Acrylic"],size:"100 x 100 cm",shape:"square",seed:16,original:{price:2000,status:"available"},imgs:["photos/mother-nature-and-her-creation-1.jpg"],meaning:""},
-{slug:"devotion",title:"Devotion",medium:"Acrylic on canvas",media:["Acrylic"],size:"100 x 100 cm",shape:"square",seed:17,original:{price:2300,status:"available"},imgs:["photos/devotion-1.jpg"],meaning:""},
-{slug:"sweet-mahout",title:"sweet Mahout",medium:"Acrylic on canvas",media:["Acrylic"],size:"30 x 40 cm",shape:"portrait",seed:18,print:{price:50,size:"30 x 40 cm",edition:null,sold:0},imgs:["photos/Sweet-mahout.jpg"],meaning:""},
-{slug:"25-self-portraid",title:"25 ( self portraid )",medium:"Acrylic on canvas",media:["Acrylic"],size:"40 x 40 cm",shape:"portrait",seed:19,print:{price:50,size:"40 x 40 cm",edition:30,sold:2},imgs:["photos/25-self-portraid-1.jpg"],meaning:""},
-{slug:"26-selfportraid",title:"26 ( selfportraid )",medium:"Acrylic on canvas",media:["Acrylic"],size:"100 x 120 cm",shape:"portrait",seed:20,original:{price:2500,status:"available"},imgs:["photos/26-selfportraid-1.jpg"],meaning:""},
-{slug:"gife",title:"Gife",medium:"Ink on paper",media:["Ink"],size:"50 x 70cm",shape:"landscape",seed:21,print:{price:170,size:"50 x 70cm",edition:30,sold:0},imgs:["photos/gift-1.jpg"],meaning:""},
-{slug:"2-twins",title:"2 Twins",medium:"Acrylic on canvas",media:["Acrylic"],size:"40 x 40 cm x2",shape:"square",seed:22,print:{price:700,size:"40 x 40 cm x2",edition:null,sold:0},imgs:["photos/2-twin-1.jpg","photos/2-twin-2 .jpg","photos/2-twin-3.jpg"],meaning:""},
-{slug:"twin-connection",title:"Twin Connection",medium:"Acrylic on canvas",media:["Acrylic"],size:"100 x 80 cm",shape:"portrait",seed:23,original:{price:1600,status:"available"},imgs:["photos/twin-connection-1.jpg"],meaning:""},
-{slug:"lott-and-linn",title:"Lott and Linn",medium:"Ink on paper",media:["Ink"],size:"A4 x2",shape:"portrait",seed:24,original:{price:250,status:"available"},imgs:["photos/lott-and-linn-1.jpg","photos/lott-and-linn-2.jpg","photos/lott-and-linn-3.jpg"],meaning:""},
-{slug:"dream",title:"Dream",medium:"Ink on paper",media:["Ink"],size:"37.5 x 55 cm",shape:"portrait",seed:25,original:{price:700,status:"available"},imgs:["photos/dream-1.jpg"],meaning:""},
-{slug:"flower-garden",title:"Flower Garden",medium:"Ink and watercolor on paper",media:["Ink","Watercolor"],size:"37.5 x 55 cm",shape:"portrait",seed:26,original:{price:900,status:"available"},imgs:["photos/flower-garden-1.jpg"],meaning:""},
-{slug:"the-three-wise",title:"The Three wise",medium:"Acrylic on canvas",media:["Acrylic"],size:"100 x 120 cm x3",shape:"portrait",seed:27,original:{price:5500,status:"available"},imgs:["photos/The-3-wise-hear.jpg","photos/The-3-wise-see.jpg","photos/The-3-wise-speak.jpg"],meaning:""},
-{slug:"look-deep-inside",title:"Look Deep Inside",medium:"Acrylic on canvas",media:["Acrylic"],size:"100 x 80 cm",shape:"portrait",seed:28,original:{price:1600,status:"available"},imgs:["photos/look-deep-in-side-1.jpg"],meaning:""},
-{slug:"luck",title:"Luck",medium:"Acrylic on canvas",media:["Acrylic"],size:"100 x 80 cm",shape:"portrait",seed:29,original:{price:1600,status:"available"},imgs:["photos/luck-1.jpg"],meaning:""},
-{slug:"blessing",title:"Blessing",medium:"Ink on paper",media:["Ink"],size:"56 x76 cm",shape:"portrait",seed:30,original:{price:1800,status:"available"},imgs:["photos/blessing-1.jpg"],meaning:""},
-{slug:"sisterhood",title:"Sisterhood",medium:"Ink on paper",media:["Ink"],size:"50 x 70 cm",shape:"portrait",seed:31,print:{price:170,size:"50 x 70 cm",edition:30,sold:1},imgs:["photos/sisiterhood-1.jpg"],meaning:""},
-{slug:"natural-haritage",title:"Natural Haritage",medium:"Acrylic on canvas",media:["Acrylic"],size:"50 x 60 cm",shape:"portrait",seed:32,print:{price:170,size:"50 x 60 cm",edition:30,sold:1},imgs:["photos/natural-haritage-1.jpg"],meaning:""},
-{slug:"time-machine",title:"Time machine",medium:"Ink and watercolor on paper",media:["Ink","Watercolor"],size:"56 x 76 cm",shape:"portrait",seed:33,original:{price:1800,status:"available"},imgs:["photos/time-machine-1.jpg"],meaning:""},
-{slug:"song-of-a-thousand-birds",title:"Song of a thousand birds",medium:"Acrylic on canvas",media:["Acrylic"],size:"50 x 60 cm",shape:"portrait",seed:34,print:{price:180,size:"50 x 60 cm",edition:30,sold:0},imgs:["photos/song-of-a-thousand-birds-1.jpg"],meaning:""},
-{slug:"curiousity",title:"Curiousity",medium:"Acrylic on canvas",media:["Acrylic"],size:"50 x 60 cm",shape:"portrait",seed:35,print:{price:180,size:"50 x 60 cm",edition:30,sold:0},imgs:["photos/Curiusity-1.jpg"],meaning:""},
-{slug:"pride",title:"Pride",medium:"Acrylic on canvas",media:["Acrylic"],size:"45 x 77 cm",shape:"portrait",seed:36,original:{price:2000,status:"available"},imgs:["photos/pride-1.jpg"],meaning:""},
-{slug:"i-see-love",title:"I see love",medium:"Acrylic on canvas",media:["Acrylic"],size:"50 x 70 cm",shape:"portrait",seed:37,print:{price:170,size:"50 x 70 cm",edition:30,sold:1},imgs:["photos/i-see-love-1.jpg"],meaning:""},
-{slug:"god-is-a-woman",title:"God is a woman",medium:"Acrylic on canvas",media:["Acrylic"],size:"100 x 100 cm",shape:"square",seed:38,original:{price:2300,status:"available"},imgs:["photos/god-is-a-woman-1.jpg"],meaning:""},
-{slug:"opinious",title:"OPINIOUS",medium:"Acrylic on canvas",media:["Acrylic"],size:"73 x 105 cm",shape:"portrait",seed:39,original:{price:2200,status:"available"},imgs:["photos/opinious-1.jpg"],meaning:""},
-{slug:"mother-earth-2023",title:"Mother Earth ( 2023)",medium:"Acrylic on canvas",media:["Acrylic"],size:"50 x 50 cm",shape:"portrait",seed:40,original:{price:1200,status:"available"},imgs:["photos/mother-earth-first-1.jpg"],meaning:""},
-{slug:"mother-earth-halo",title:"Mother Earth ( Halo)",medium:"Acrylic on canvas",media:["Acrylic"],size:"40 x 60 cm",shape:"portrait",seed:41,print:{price:150,size:"40 x 60 cm",edition:30,sold:0},imgs:["photos/Mother-earth-Halo.jpg"],meaning:""},
-{slug:"survivor",title:"Survivor",medium:"Acrylic on canvas",media:["Acrylic"],size:"",shape:"portrait",seed:42,print:{price:null,size:"",edition:40,sold:2},imgs:["photos/survivor-1.jpg"],meaning:""},
-{slug:"herstory-original",title:"Herstory",medium:"Acrylic on canvas",media:["Acrylic"],size:"100 x 120 cm",shape:"landscape",seed:43,original:{price:2200,status:"available"},imgs:["photos/herstory-acrylic-1.jpg"],meaning:""},
-{slug:"siem-reap",title:"Siem Reap",medium:"Acrylic on canvas",media:["Acrylic"],size:"100 x 120 cm",shape:"portrait",seed:44,original:{price:3000,status:"available"},imgs:["photos/siem-reap-1.jpg"],meaning:""},
+{slug:"mother-earth",title:"Mother earth",titleKm:"ម្តាយផែនដី",medium:"Acrylic on canvas",media:["Acrylic"],size:"40 x40 cm",shape:"square",seed:1,print:{price:75,size:"40 x40 cm",edition:30,sold:7},imgs:["photos/mother-earth-1.jpg"],meaning:""},
+{slug:"a-girl-with-a-giant-ibis",title:"A Girl with a giant ibis",titleKm:"ក្មេងស្រី និងត្មាតយក្ស",medium:"Acrylic on canvas",media:["Acrylic"],size:"100 x 120 cm",shape:"portrait",seed:2,print:{price:170,size:"100 x 120 cm",edition:30,sold:1},imgs:["photos/a-girl-with-a-giant-ibis-1.jpg"],meaning:""},
+{slug:"romdule",title:"Romdule",titleKm:"រំដួល",medium:"Acrylic on canvas",media:["Acrylic"],size:"50 x 50 cm",shape:"square",seed:3,print:{price:75,size:"50 x 50 cm",edition:30,sold:6},imgs:["photos/Romdule-1.jpg",],meaning:""},
+{slug:"love-heals",title:"Love Heals",titleKm:"ក្តីស្រឡាញ់ព្យាបាលចិត្ត",medium:"Acrylic on canvas",media:["Acrylic"],size:"40 x40 cm",shape:"square",seed:4,print:{price:75,size:"40 x40 cm",edition:30,sold:9},imgs:["photos/love-heals-1.jpg"],meaning:""},
+{slug:"butterfly-pea",title:"Butterfly pea",titleKm:"ផ្កាអញ្ជន",medium:"Acrylic on canvas",media:["Acrylic"],size:"50 x 50 cm",shape:"square",seed:5,print:{price:75,size:"50 x 50 cm",edition:30,sold:5},imgs:["photos/butterfly-pea-1.jpg"],meaning:""},
+{slug:"goddest-soma",title:"Goddest SOMA",titleKm:"ទេពធីតាសោមា",medium:"Acrylic on canvas",media:["Acrylic"],size:"40 x 50 cm",shape:"portrait",seed:6,print:{price:120,size:"40 x 50 cm",edition:30,sold:1},imgs:["photos/queen-soma-1.jpg"],meaning:""},
+{slug:"crossing-the-river-of-hope",title:"Crossing the river of hope",titleKm:"ឆ្លងកាត់ទន្លេនៃក្តីសង្ឃឹម",medium:"Acrylic on canvas",media:["Acrylic"],size:"52.7 x 70cm",shape:"portrait",seed:7,print:{price:200,size:"52.7 x 70cm",edition:30,sold:0},imgs:["photos/crossing-the-river-of-hope-1.jpg"],meaning:""},
+{slug:"reaching-for-the-lights",title:"Reaching for the lights",titleKm:"ឈោងរកពន្លឺ",medium:"Acrylic on canvas",media:["Acrylic"],size:"100 x 120 cm",shape:"portrait",seed:8,original:{price:2500,status:"available"},imgs:["photos/Reaching-for.jpg"],meaning:""},
+{slug:"tribe",title:"Tribe",titleKm:"កុលសម្ព័ន្ធ",medium:"Acrylic on canvas",media:["Acrylic"],size:"100 x 120 cm",shape:"portrait",seed:9,original:{price:2500,status:"available"},imgs:["photos/tribe-1.jpg"],meaning:""},
+{slug:"hometown",title:"Hometown",titleKm:"ស្រុកកំណើត",medium:"Ink and watercolor on paper",media:["Ink","Watercolor"],size:"37.5 x 55 cm",shape:"portrait",seed:10,print:{price:900,size:"37.5 x 55 cm",edition:null,sold:0},imgs:["photos/hometown-1.jpg"],meaning:""},
+{slug:"a-tender-shield",title:"A tender shield",titleKm:"ខែលដ៏ទន់ភ្លន់",medium:"Acrylic on canvas",media:["Acrylic"],size:"50 x 70 cm",shape:"portrait",seed:11,original:{price:1200,status:"available"},imgs:["photos/a-tender-shield-1.jpg"],meaning:""},
+{slug:"flourish",title:"Flourish",titleKm:"រីកចម្រើន",medium:"Acrylic on canvas",media:["Acrylic"],size:"37.5 x 55 cm",shape:"portrait",seed:12,print:{price:900,size:"37.5 x 55 cm",edition:null,sold:0},imgs:["photos/flourish-1.jpg"],meaning:""},
+{slug:"the-morning-ritule",title:"The Morning Ritule",titleKm:"ពិធីប្រចាំព្រឹក",medium:"Acrylic on canvas",media:["Acrylic"],size:"100 x 120 cm",shape:"portrait",seed:13,original:{price:2500,status:"available"},imgs:["photos/moring-ritual-1.jpg"],meaning:""},
+{slug:"herstory",title:"Herstory",titleKm:"ប្រវត្តិរបស់នាង",medium:"Ink on paper",media:["Ink"],size:"50 x 70 cm",shape:"portrait",seed:14,print:{price:170,size:"50 x 70 cm",edition:30,sold:1},imgs:["photos/herstory-ink-1.jpg"],meaning:""},
+{slug:"rumor",title:"Rumor",titleKm:"ពាក្យចចាមអារ៉ាម",medium:"Acrylic on canvas",media:["Acrylic"],size:"100 x 100 cm",shape:"square",seed:15,original:{price:2000,status:"available"},imgs:["photos/rumor-1.jpg"],meaning:""},
+{slug:"mother-nature-and-her-creation",title:"Mother nature and her creation",titleKm:"ម្តាយធម្មជាតិ និងស្នាដៃរបស់នាង",medium:"Acrylic on canvas",media:["Acrylic"],size:"100 x 100 cm",shape:"square",seed:16,original:{price:2000,status:"available"},imgs:["photos/mother-nature-and-her-creation-1.jpg"],meaning:""},
+{slug:"devotion",title:"Devotion",titleKm:"ភក្តីភាព",medium:"Acrylic on canvas",media:["Acrylic"],size:"100 x 100 cm",shape:"square",seed:17,original:{price:2300,status:"available"},imgs:["photos/devotion-1.jpg"],meaning:""},
+{slug:"sweet-mahout",title:"sweet Mahout",titleKm:"មហាតដ៏គួរឲ្យស្រឡាញ់",medium:"Acrylic on canvas",media:["Acrylic"],size:"30 x 40 cm",shape:"portrait",seed:18,print:{price:50,size:"30 x 40 cm",edition:null,sold:0},imgs:["photos/Sweet-mahout.jpg"],meaning:""},
+{slug:"25-self-portraid",title:"25 ( self portraid )",titleKm:"២៥ (រូបគំនូរខ្លួនឯង)",medium:"Acrylic on canvas",media:["Acrylic"],size:"40 x 40 cm",shape:"portrait",seed:19,print:{price:50,size:"40 x 40 cm",edition:30,sold:2},imgs:["photos/25-self-portraid-1.jpg"],meaning:""},
+{slug:"26-selfportraid",title:"26 ( selfportraid )",titleKm:"២៦ (រូបគំនូរខ្លួនឯង)",medium:"Acrylic on canvas",media:["Acrylic"],size:"100 x 120 cm",shape:"portrait",seed:20,original:{price:2500,status:"available"},imgs:["photos/26-selfportraid-1.jpg"],meaning:""},
+{slug:"gife",title:"Gife",titleKm:"អំណោយ",medium:"Ink on paper",media:["Ink"],size:"50 x 70cm",shape:"landscape",seed:21,print:{price:170,size:"50 x 70cm",edition:30,sold:0},imgs:["photos/gift-1.jpg"],meaning:""},
+{slug:"2-twins",title:"2 Twins",titleKm:"កូនភ្លោះពីរ",medium:"Acrylic on canvas",media:["Acrylic"],size:"40 x 40 cm x2",shape:"square",seed:22,print:{price:700,size:"40 x 40 cm x2",edition:null,sold:0},imgs:["photos/2-twin-1.jpg","photos/2-twin-2 .jpg","photos/2-twin-3.jpg"],meaning:""},
+{slug:"twin-connection",title:"Twin Connection",titleKm:"ទំនាក់ទំនងរវាងកូនភ្លោះ",medium:"Acrylic on canvas",media:["Acrylic"],size:"100 x 80 cm",shape:"portrait",seed:23,original:{price:1600,status:"available"},imgs:["photos/twin-connection-1.jpg"],meaning:""},
+{slug:"lott-and-linn",title:"Lott and Linn",titleKm:"ឡុត និងលីន",medium:"Ink on paper",media:["Ink"],size:"A4 x2",shape:"portrait",seed:24,original:{price:250,status:"available"},imgs:["photos/lott-and-linn-1.jpg","photos/lott-and-linn-2.jpg","photos/lott-and-linn-3.jpg"],meaning:""},
+{slug:"dream",title:"Dream",titleKm:"សុបិន",medium:"Ink on paper",media:["Ink"],size:"37.5 x 55 cm",shape:"portrait",seed:25,original:{price:700,status:"available"},imgs:["photos/dream-1.jpg"],meaning:""},
+{slug:"flower-garden",title:"Flower Garden",titleKm:"សួនផ្កា",medium:"Ink and watercolor on paper",media:["Ink","Watercolor"],size:"37.5 x 55 cm",shape:"portrait",seed:26,original:{price:900,status:"available"},imgs:["photos/flower-garden-1.jpg"],meaning:""},
+{slug:"the-three-wise",title:"The Three wise",titleKm:"អ្នកប្រាជ្ញទាំងបី",medium:"Acrylic on canvas",media:["Acrylic"],size:"100 x 120 cm x3",shape:"portrait",seed:27,original:{price:5500,status:"available"},imgs:["photos/The-3-wise-hear.jpg","photos/The-3-wise-see.jpg","photos/The-3-wise-speak.jpg"],meaning:""},
+{slug:"look-deep-inside",title:"Look Deep Inside",titleKm:"មើលឲ្យជ្រៅទៅក្នុងខ្លួន",medium:"Acrylic on canvas",media:["Acrylic"],size:"100 x 80 cm",shape:"portrait",seed:28,original:{price:1600,status:"available"},imgs:["photos/look-deep-in-side-1.jpg"],meaning:""},
+{slug:"luck",title:"Luck",titleKm:"សំណាង",medium:"Acrylic on canvas",media:["Acrylic"],size:"100 x 80 cm",shape:"portrait",seed:29,original:{price:1600,status:"available"},imgs:["photos/luck-1.jpg"],meaning:""},
+{slug:"blessing",title:"Blessing",titleKm:"ពរជ័យ",medium:"Ink on paper",media:["Ink"],size:"56 x76 cm",shape:"portrait",seed:30,original:{price:1800,status:"available"},imgs:["photos/blessing-1.jpg"],meaning:""},
+{slug:"sisterhood",title:"Sisterhood",titleKm:"ចំណងបងប្អូនស្រី",medium:"Ink on paper",media:["Ink"],size:"50 x 70 cm",shape:"portrait",seed:31,print:{price:170,size:"50 x 70 cm",edition:30,sold:1},imgs:["photos/sisiterhood-1.jpg"],meaning:""},
+{slug:"natural-haritage",title:"Natural Haritage",titleKm:"បេតិកភណ្ឌធម្មជាតិ",medium:"Acrylic on canvas",media:["Acrylic"],size:"50 x 60 cm",shape:"portrait",seed:32,print:{price:170,size:"50 x 60 cm",edition:30,sold:1},imgs:["photos/natural-haritage-1.jpg"],meaning:""},
+{slug:"time-machine",title:"Time machine",titleKm:"ម៉ាស៊ីនពេលវេលា",medium:"Ink and watercolor on paper",media:["Ink","Watercolor"],size:"56 x 76 cm",shape:"portrait",seed:33,original:{price:1800,status:"available"},imgs:["photos/time-machine-1.jpg"],meaning:""},
+{slug:"song-of-a-thousand-birds",title:"Song of a thousand birds",titleKm:"បទចម្រៀងនៃបក្សីមួយពាន់",medium:"Acrylic on canvas",media:["Acrylic"],size:"50 x 60 cm",shape:"portrait",seed:34,print:{price:180,size:"50 x 60 cm",edition:30,sold:0},imgs:["photos/song-of-a-thousand-birds-1.jpg"],meaning:""},
+{slug:"curiousity",title:"Curiousity",titleKm:"ការចង់ដឹងចង់ឃើញ",medium:"Acrylic on canvas",media:["Acrylic"],size:"50 x 60 cm",shape:"portrait",seed:35,print:{price:180,size:"50 x 60 cm",edition:30,sold:0},imgs:["photos/Curiusity-1.jpg"],meaning:""},
+{slug:"pride",title:"Pride",titleKm:"មោទនភាព",medium:"Acrylic on canvas",media:["Acrylic"],size:"45 x 77 cm",shape:"portrait",seed:36,original:{price:2000,status:"available"},imgs:["photos/pride-1.jpg"],meaning:""},
+{slug:"i-see-love",title:"I see love",titleKm:"ខ្ញុំឃើញក្តីស្រឡាញ់",medium:"Acrylic on canvas",media:["Acrylic"],size:"50 x 70 cm",shape:"portrait",seed:37,print:{price:170,size:"50 x 70 cm",edition:30,sold:1},imgs:["photos/i-see-love-1.jpg"],meaning:""},
+{slug:"god-is-a-woman",title:"God is a woman",titleKm:"ព្រះជាស្ត្រី",medium:"Acrylic on canvas",media:["Acrylic"],size:"100 x 100 cm",shape:"square",seed:38,original:{price:2300,status:"available"},imgs:["photos/god-is-a-woman-1.jpg"],meaning:""},
+{slug:"opinious",title:"OPINIOUS",titleKm:"យោបល់",medium:"Acrylic on canvas",media:["Acrylic"],size:"73 x 105 cm",shape:"portrait",seed:39,original:{price:2200,status:"available"},imgs:["photos/opinious-1.jpg"],meaning:""},
+{slug:"mother-earth-2023",title:"Mother Earth ( 2023)",titleKm:"ម្តាយផែនដី (២០២៣)",medium:"Acrylic on canvas",media:["Acrylic"],size:"50 x 50 cm",shape:"portrait",seed:40,original:{price:1200,status:"available"},imgs:["photos/mother-earth-first-1.jpg"],meaning:""},
+{slug:"mother-earth-halo",title:"Mother Earth ( Halo)",titleKm:"ម្តាយផែនដី (រស្មី)",medium:"Acrylic on canvas",media:["Acrylic"],size:"40 x 60 cm",shape:"portrait",seed:41,print:{price:150,size:"40 x 60 cm",edition:30,sold:0},imgs:["photos/Mother-earth-Halo.jpg"],meaning:""},
+{slug:"survivor",title:"Survivor",titleKm:"អ្នករួចជីវិត",medium:"Acrylic on canvas",media:["Acrylic"],size:"",shape:"portrait",seed:42,print:{price:null,size:"",edition:40,sold:2},imgs:["photos/survivor-1.jpg"],meaning:""},
+{slug:"herstory-original",title:"Herstory",titleKm:"ប្រវត្តិរបស់នាង",medium:"Acrylic on canvas",media:["Acrylic"],size:"100 x 120 cm",shape:"landscape",seed:43,original:{price:2200,status:"available"},imgs:["photos/herstory-acrylic-1.jpg"],meaning:""},
+{slug:"siem-reap",title:"Siem Reap",titleKm:"សៀមរាប",medium:"Acrylic on canvas",media:["Acrylic"],size:"100 x 120 cm",shape:"portrait",seed:44,original:{price:3000,status:"available"},imgs:["photos/siem-reap-1.jpg"],meaning:""},
 
 ];
 
@@ -380,38 +387,35 @@ const T={en:{s_ph:"Search by painting name",empty:"No paintings match. Check the
  Meaning:"Detail",not_found_p:"This address does not match any painting. It may have been typed wrongly or removed.",
  order_sent_h:"Order sent",order_sent_p:"Noy will contact you soon to confirm availability, payment and shipping.",need_contact:"Please type your name and an email or phone number.",bad_email:"Please check your email address.",send_fail:"Could not send. Please try one of the options below."},
 km:{n_paintings:"គំនូរ",n_artist:"វិចិត្រករ",n_questions:"សំណួរ",n_contact:"ទំនាក់ទំនង",Cart:"កន្ត្រក",
-h_title:"ណយគូរសម្រាប់ស្ត្រីដែលទទួលបន្ទុកគ្រប់យ៉ាង និងសម្រាប់ពិភពលោកដែលពួកគាត់រស់នៅ។",
-h_lead:"កើតនិងធំធាត់នៅសៀមរាប ណយបំប្លែងមនុស្ស និងធម្មជាតិជុំវិញខ្លួន ទៅជាពិភពដូចក្តីសុបិន ដែលមានរូបមនុស្ស ស្លឹកឈើ និងផ្កា។",
-h_view:"មើលគំនូរ",h_meet:"ស្គាល់វិចិត្រករ",i_title:"អ្វីជាចំណុចចាប់អារម្មណ៍នៃគំនូរ និងហេតុអ្វីបានជាគាត់គូរ",
-i1h:"ម្តាយ និងប្អូនស្រីរបស់គាត់",i1p:"ណយបានឃើញម្តាយខិតខំធ្វើការពេញមួយជីវិត ដោយសារក្តីស្រលាញ់ក្រុមគ្រួសារ។ គាត់គូររឿងរ៉ាវរបស់ម្តាយ ដើម្បីនិយាយអរគុណ។ ប្អូនស្រីរបស់គាត់ក៏ជាផ្នែកមួយនៃរឿងនេះដែរ៖ គំនូររបស់នាងជាអ្វីដែលធ្វើឲ្យគាត់ចង់គូរជាលើកដំបូង។",
-i2h:"ស្ត្រីខ្មែរដ៏រឹងមាំ",i2p:"ស្ត្រីក្នុងគំនូររបស់គាត់មកពីស្ត្រីខ្មែរដែលអត់ធ្មត់នៅជុំវិញគាត់។ គាត់ក៏គូរសំណួរមួយដែរ៖ តើសង្គមមើលឃើញក្មេងស្រី និងស្ត្រីយ៉ាងដូចម្តេច ហើយបង្ហាញពួកគេយ៉ាងដូចម្តេច? សិល្បៈផ្តល់កន្លែងឲ្យគាត់និយាយអ្វីដែលគាត់គិត។",
-i3h:"ធម្មជាតិ និងម្តាយផែនដី",i3p:"រូបមនុស្សលូតលាស់ជាមួយស្លឹកឈើ ផ្កា និងលំនាំពីធម្មជាតិ។ ក្នុងគំនូរ «ម្តាយផែនដី» ដែលមានទំហំពីរម៉ែត្រការ៉េ ផែនដីជាវត្តមានដ៏ល្អ និងចាំមើលថែ ដូចស្ត្រីដែលថែរក្សាយើង។",
-i4h:"ការស្រមៃ",i4p:"ស្ទីលរបស់គាត់កើតចេញពីការស្រមៃដ៏រស់រវើក។ ពិភពដែលគាត់គូរគឺដូចក្តីសុបិន ភាគច្រើនជាពណ៌ខៀវ និងបៃតង ហើយអញ្ជើញអ្នកឲ្យចាកចេញពីជីវិតប្រចាំថ្ងៃមួយភ្លែត។",
-closing:"គំនូរនីមួយៗក្នុងស្ទូឌីយោមានរឿងរ៉ាវរបស់វា។ អ្នកអាចអានវាក្បែរស្នាដៃ។",
+h_title:"ខ្ញុំគូរសំឡេងនៃក្តីសង្ឃឹម តាមរយៈការនិទានរឿងដោយនិមិត្តសញ្ញា។",
+h_view:"មើលគំនូរ",h_meet:"ស្គាល់វិចិត្រករ",i_title:"ការបំផុសគំនិតរបស់ខ្ញុំ",
+i1p:"រាល់ទឹកថ្នាំដែលខ្ញុំគូរ សុទ្ធតែផ្ទុកនូវមរតកពីស្ត្រីៗដែលបានចិញ្ចឹមបីបាច់ខ្ញុំ។ ម្តាយ និងបងប្អូនស្រីរបស់ខ្ញុំ គឺជាប្រភពនៃការបំផុសគំនិតដ៏ធំបំផុតរបស់ខ្ញុំក្នុងនាមជាវិចិត្រករ។ កម្លាំង ឯករាជ្យភាព និងការលះបង់របស់ពួកគាត់ បានបើកផ្លូវឲ្យខ្ញុំចាប់ផ្តើមបង្កើតស្នាដៃដែលផ្តោតលើការផ្តល់អំណាចដល់ស្ត្រី។ ខ្ញុំនៅចាំបានច្បាស់ពីលើកដំបូងដែលខ្ញុំបានទៅអង្គរវត្ត ជាកន្លែងដែលខ្ញុំស្រឡាញ់ចម្លាក់តូចៗដ៏ល្អិតល្អន់នៅលើជញ្ជាំងប្រាសាទ។ ខ្ញុំបង្កើតស្ទីលសិល្បៈរបស់ខ្ញុំឲ្យស្រដៀងនឹងបុព្វបុរស ដោយយកតម្រាប់តាមធាតុធម្មជាតិ ដូចជាផ្កា វល្លិ ស្លឹកឈើ និងត្បូងធម្មជាតិ។ ស្នាដៃភាគច្រើនរបស់ខ្ញុំចេញមកពីការស្រមៃផ្ទាល់ ដែលជាធម្មតាចាប់ផ្តើមពីគំនូរព្រាងតូចៗ មុននឹងកើតជារូបរាងនៅលើផ្ទាំងក្រណាត់។ រឿងរ៉ាវក្នុងគំនូរភាគច្រើនផ្អែកលើទំនាក់ទំនងក្នុងគ្រួសារ វប្បធម៌កម្ពុជា និងការលើកកម្ពស់ការយល់ដឹងអំពីសត្វព្រៃដែលកំពុងប្រឈមនឹងការផុតពូជ ហើយខ្ញុំតែងតែត្រឡប់ទៅរកប្រធានបទដែលខ្ញុំចូលចិត្ត ដូចជាម្តាយផែនដី និងទេពធីតាខ្មែរក្នុងរឿងព្រេង។ ក្នុងនាមជាវិចិត្រករដែលរៀនដោយខ្លួនឯង រាល់ការសាកល្បងស្ទីល និងសម្ភារៈផ្សេងៗ តែងតែបង្រៀនអ្វីថ្មីៗដល់ខ្ញុំ។ វាជួយឲ្យខ្ញុំក្លាយជាស្ពានតភ្ជាប់រវាងស្មារតីខ្មែរបែបប្រពៃណី និងសំឡេងបែបសហសម័យ។",
+closing:"គំនូរនីមួយៗក្នុងស្ទូឌីយោមានរឿងរ៉ាវរបស់វា។ អ្នកអាចអានរឿងនោះបាននៅក្បែរស្នាដៃ។",
 p_title:"គំនូរ",s_label:"ស្វែងរកគំនូរតាមឈ្មោះ",s_ph:"ស្វែងរកតាមឈ្មោះគំនូរ",f_type:"ប្រភេទ",f_medium:"សម្ភារៈ",
 All:"ទាំងអស់",Original:"ដើម",Print:"ព្រីន",Ink:"ទឹកខ្មៅ",Acrylic:"អាគ្រីលីក","Available only":"មានលក់តែប៉ុណ្ណោះ",
 Available:"នៅមាន",Reserved:"បានកក់",Sold:"លក់រួច","Sold out":"អស់ស្តុក",painting:"គំនូរ",paintings:"គំនូរ","with certificate":"មានវិញ្ញាបនបត្រ",
-empty:"រកមិនឃើញគំនូរទេ។ សូមពិនិត្យអក្ខរាវិរុទ្ធនៃឈ្មោះ ឬលុបតម្រងចេញ។",
-Price:"តម្លៃ",Shape:"រូបរាង",Size:"ទំហំ",Medium:"សម្ភារៈ",Type:"ប្រភេទ",Landscape:"ផ្តេក",Square:"ការ៉េ",Portrait:"ឈរ",Certificate:"វិញ្ញាបនបត្រ","Included with the original":"មានភ្ជាប់ជាមួយគំនូរដើម",
-Meaning:"ព័ត៌មានលម្អិត","Add to cart":"ដាក់ក្នុងកន្ត្រក","In your cart":"មានក្នុងកន្ត្រក","Added to cart":"បានដាក់ក្នុងកន្ត្រក","Buy now":"ទិញឥឡូវនេះ",Close:"បិទ",
-Share:"ចែករំលែក","Show more":"បង្ហាញបន្ថែម",Filter:"តម្រង",left:"នៅសល់","Coming soon":"ឆាប់ៗនេះ",Watercolor:"ពណ៌ទឹក","Painting not found":"រកមិនឃើញគំនូរនេះទេ","See all paintings":"មើលគំនូរទាំងអស់",not_found_p:"អាសយដ្ឋាននេះមិនត្រូវនឹងគំនូរណាមួយទេ។ វាអាចត្រូវបានវាយខុស ឬត្រូវបានដកចេញ។","Photo coming soon":"រូបថតនឹងមកដល់ឆាប់ៗនេះ",f_cta:"ចាប់អារម្មណ៍គំនូរមួយ? ទាក់ទងមកយើង។","Your name":"ឈ្មោះរបស់អ្នក",Name:"ឈ្មោះ",Email:"អ៊ីមែល","Phone or WhatsApp":"ទូរស័ព្ទ ឬ WhatsApp",Country:"ប្រទេស","Note (optional)":"កំណត់ចំណាំ (មិនចាំបាច់)",Note:"កំណត់ចំណាំ","Send order to Noy":"ផ្ញើការបញ្ជាទិញទៅណយ","Sending...":"កំពុងផ្ញើ...","Or send it by":"ឬផ្ញើតាម",order_sent_h:"បានផ្ញើការបញ្ជាទិញ",order_sent_p:"ណយនឹងទាក់ទងអ្នកឆាប់ៗនេះ ដើម្បីបញ្ជាក់ថាគំនូរនៅមាន ការទូទាត់ និងការដឹកជញ្ជូន។",need_contact:"សូមវាយឈ្មោះរបស់អ្នក និងអ៊ីមែល ឬលេខទូរស័ព្ទ។",bad_email:"អ៊ីមែលមិនត្រឹមត្រូវ។",send_fail:"មិនអាចផ្ញើបានទេ។ សូមសាកល្បងជម្រើសខាងក្រោម។","on canvas":"លើផ្ទាំងក្រណាត់","on paper":"លើក្រដាស",f_clear:"សម្អាតតម្រង","Copy link":"ចម្លងតំណ",Copied:"បានចម្លង",
+empty:"រកមិនឃើញគំនូរដែលត្រូវគ្នាទេ។ សូមពិនិត្យការសរសេរឈ្មោះម្តងទៀត ឬលុបតម្រងខ្លះចេញ ដើម្បីមើលបន្ថែម។",
+Price:"តម្លៃ",Shape:"រូបរាង",Size:"ទំហំ",Medium:"សម្ភារៈ",Type:"ប្រភេទ",Landscape:"ផ្តេក",Square:"ការ៉េ",Portrait:"ឈរ",Certificate:"វិញ្ញាបនបត្រ","Included with the original":"មានភ្ជាប់ជាមួយគំនូរដើម","Included with the original authentication":"មានភ្ជាប់ជាមួយគំនូរដើម",
+Meaning:"ព័ត៌មានលម្អិត","Add to cart":"ដាក់ក្នុងកន្ត្រក","In your cart":"មានក្នុងកន្ត្រករួចហើយ","Added to cart":"បានដាក់ក្នុងកន្ត្រក","Buy now":"ទិញឥឡូវនេះ",Close:"បិទ",
+Share:"ចែករំលែក","Show more":"បង្ហាញបន្ថែម",Filter:"តម្រង",left:"នៅសល់","Coming soon":"ឆាប់ៗនេះ",Watercolor:"ពណ៌ទឹក","Painting not found":"រកមិនឃើញគំនូរនេះទេ","See all paintings":"មើលគំនូរទាំងអស់",not_found_p:"អាសយដ្ឋាននេះមិនត្រូវនឹងគំនូរណាមួយទេ។ ប្រហែលជាវាយខុស ឬគំនូរនេះត្រូវបានដកចេញ។","Photo coming soon":"រូបថតនឹងមកដល់ឆាប់ៗនេះ",f_cta:"ចាប់អារម្មណ៍គំនូរណាមួយទេ? ទាក់ទងមកយើងបាន។","Your name":"ឈ្មោះរបស់អ្នក",Name:"ឈ្មោះ",Email:"អ៊ីមែល","Phone or WhatsApp":"ទូរស័ព្ទ ឬ WhatsApp",Country:"ប្រទេស","Note (optional)":"កំណត់ចំណាំ (មិនចាំបាច់)",Note:"កំណត់ចំណាំ","Send order to Noy":"ផ្ញើការបញ្ជាទិញទៅណយ","Sending...":"កំពុងផ្ញើ...","Or send it by":"ឬផ្ញើតាមរយៈ",order_sent_h:"បានផ្ញើការបញ្ជាទិញហើយ",order_sent_p:"ណយនឹងទាក់ទងអ្នកក្នុងពេលឆាប់ៗនេះ ដើម្បីបញ្ជាក់ថាគំនូរនៅមានលក់ ការទូទាត់ និងការដឹកជញ្ជូន។",need_contact:"សូមវាយឈ្មោះរបស់អ្នក និងអ៊ីមែល ឬលេខទូរស័ព្ទ។",bad_email:"សូមពិនិត្យអ៊ីមែលរបស់អ្នកម្តងទៀត។",send_fail:"មិនអាចផ្ញើបានទេ។ សូមសាកល្បងជម្រើសណាមួយខាងក្រោម។","on canvas":"លើផ្ទាំងក្រណាត់","on paper":"លើក្រដាស",f_clear:"សម្អាតតម្រង","Copy link":"ចម្លងតំណ",Copied:"បានចម្លងហើយ",
 a_title:"វិចិត្រករ",
-a1:"ណាក់ ណយ កើតនៅសៀមរាបឆ្នាំ១៩៩៩ ហើយគូរតាំងពីតូច បន្ទាប់ពីស្រលាញ់គំនូររបស់ប្អូនស្រី។ គាត់រៀនដោយខ្លួនឯង។ គាត់ចាប់ផ្តើមដោយខ្មៅដៃ និងសៀវភៅ ហើយគូររូបស្រមៃតាមស្ទីលគូរលេងពេញទំព័រ។",
-a2:"បន្ទាប់ពីបញ្ចប់វិទ្យាល័យឆ្នាំ២០១៦ គាត់ធ្វើជាអ្នកទទួលភ្ញៀវ ហើយបន្តគូរនៅពេលទំនេរ។ ក្នុងរយៈពេលពីរឆ្នាំ គាត់បានបង្កើតផលប័ត្រដប់ស្នាដៃ ហើយយកទៅជុំវិញសៀមរាប ដោយមិនទទួលបានចម្លើយពីវិចិត្រសាលនៅភ្នំពេញ។ ឆ្នាំ២០១៨ ហាងកាហ្វេ Red Fox Espresso នៅសៀមរាប បានផ្តល់ពិព័រណ៍បីខែដល់គាត់ ហើយនោះនាំឲ្យ Tribe Art Gallery ទទួលស្នាដៃរបស់គាត់។",
-a3:"ស្ទីលរបស់គាត់ជាគំនូរលេងស្រមៃបីវិមាត្រដូចក្តីសុបិន ភាគច្រើនជាពណ៌ខៀវ និងបៃតង។ រូបមនុស្សលូតលាស់ជាមួយស្លឹកឈើ និងផ្កា ហើយស្នាដៃនីមួយៗមានស្រទាប់និមិត្តសញ្ញាច្រើនជាន់។",
-a4:"ក្រោយមកគាត់ចូលសាលាសិល្បៈភ្លេរ ពន្លឺសិល្បៈ នៅបាត់ដំបង ប៉ុន្តែកូវីដបានបិទវាបន្ទាប់ពីប្រហែលប្រាំមួយសប្តាហ៍។ ដល់ពាក់កណ្តាលឆ្នាំ២០២១ គាត់បានរៀបចំពិព័រណ៍ប្រាំបួនដង និងលក់ស្នាដៃជាង១០០ រួមទាំងព្រីនកំណត់។ គំនូររបស់គាត់ក៏ត្រូវបានដាក់តាំងនៅសណ្ឋាគារក្នុងសៀមរាប និងភ្នំពេញ រួមទាំង Raffles Grand Hotel d'Angkor។ ដំបូន្មានរបស់គាត់ដល់វិចិត្រករវ័យក្មេងគឺ ត្រូវអត់ធ្មត់ ព្រោះត្រូវការពេលច្រើនឆ្នាំទើបមនុស្សយល់ពីសិល្បៈរបស់អ្នក។",
+a1:"ខ្ញុំកើតនៅសៀមរាបក្នុងឆ្នាំ១៩៩៩ ហើយនិយាយឲ្យត្រង់ទៅ តាំងពីតូចរហូតមក ក្នុងចិត្តខ្ញុំមានតែសិល្បៈប៉ុណ្ណោះ។ ពេលធំឡើង ខ្ញុំគឺធ្លាក់ខ្លួនស្រលាញ់ពេញទំហឹង បើមិនគូរលើក្រដាសទេ ខ្ញុំក៏គូរពេញជញ្ជាំងនៅចម្ការរបស់គ្រួសារ! ខ្ញុំរក្សាថាមពលនេះរហូតដល់ពេលរៀនសាលា ហើយសូម្បីតែសព្វថ្ងៃ ចំណង់ចំណូលចិត្តលើសិល្បៈនេះហើយដែលជំរុញឲ្យខ្ញុំបន្តទៅមុខ។ វាជាកន្លែងដែលធ្វើឲ្យខ្ញុំសប្បាយចិត្ត ជាពិភពដែលពោរពេញដោយក្តីសង្ឃឹម សម្រស់ និងក្តីស្រឡាញ់ ដែលខ្ញុំអាចរត់ទៅជ្រកបាន គ្រប់ពេលដែលជីវិតចាប់ផ្តើមរញ៉េរញ៉ៃបន្តិច។",
+a2:"ក្នុងនាមជាវិចិត្រករដែលរៀនដោយខ្លួនឯង ខ្ញុំចូលចិត្តប្រើការប្រៀបធៀប និងនិមិត្តសញ្ញា។ យូរៗទៅ ខ្ញុំបានបង្កើតស្ទីលមួយដែលខ្ញុំមានមោទនភាពថាជារបស់ខ្ញុំតែម្នាក់គត់។ អ្នកនឹងសង្កេតឃើញថា ខ្ញុំតែងតែផ្តោតលើស្ត្រីដែលរឹងមាំ និងការផ្តល់អំណាចដល់ស្ត្រី។ នោះគឺដោយសារខ្ញុំត្រូវបានបំផុសគំនិតយ៉ាងខ្លាំងពីស្ត្រីខ្មែរដ៏អស្ចារ្យក្នុងជីវិតខ្ញុំ ជាពិសេសម្តាយ និងបងប្អូនស្រីរបស់ខ្ញុំ។ សត្វព្រៃ និងទេសភាពធម្មជាតិនៃកម្ពុជា ក៏មានក្នុងស្នាដៃជាច្រើនរបស់ខ្ញុំដែរ។ ខ្ញុំចូលចិត្តប្រើសម្លៀកបំពាក់ និងគ្រឿងអលង្ការដ៏ល្អិតល្អន់ក្នុងស្នាដៃ ដើម្បីបង្ហាញពីគំនិតរបស់ខ្ញុំអំពីឯករាជ្យភាព និងសម្រស់ខាងក្នុង។",
+a3:"ខ្ញុំមានសំណាងបានបង្ហាញស្នាដៃរបស់ខ្ញុំនៅទូទាំងប្រទេសកម្ពុជា តាមទីកន្លែងអស្ចារ្យមួយចំនួនដូចជា៖",
+a4:"Rosewood, Hyatt Regency, Seekers Spirit House, Raffles Grand Hotel D’Angkor, Malis Restaurant",
+a5:"ខ្ញុំថែមទាំងមានឱកាសចូលរួមពិព័រណ៍ក្រុមនៅទីក្រុងឡុងដ៍ និងប៉ារីស ដែលជាបទពិសោធន៍មួយដ៏អស្ចារ្យ។",
 q_title:"សំណួរអំពីយើង",
-q1:"តើគំនូរដើមជាអ្វី?",r1:"គំនូរដើមគឺជាគំនូរដែលណយគូរដោយដៃ។ មានតែមួយប៉ុណ្ណោះ។ ពេលលក់ហើយ ស្ថានភាពប្តូរទៅជា «លក់រួច» ហើយមិនត្រឡប់មកវិញទេ។",
-q2:"តើគំនូរដើមមានវិញ្ញាបនបត្រទេ?",r2:"មាន។ គំនូរដើមនីមួយៗលក់ជាមួយវិញ្ញាបនបត្រ។",
-q3:"តើព្រីនជាអ្វី?",r3:"ព្រីនគឺជាច្បាប់ចម្លងកំណត់នៃគំនូរមួយរបស់ណយ។ គំនូរដើម និងព្រីនត្រូវបានបង្ហាញដោយឡែកពីគ្នា៖ នីមួយៗមានទំព័រ តម្លៃ និងស្ថានភាពផ្ទាល់ខ្លួន។ ព្រីនមួយជំនាន់មានចំនួនកំណត់ ហើយទំព័ររបស់វាបង្ហាញថាលក់បានប៉ុន្មាន និងនៅសល់ប៉ុន្មាន។ ពេលលក់ព្រីនចុងក្រោយ វានឹងបង្ហាញថា «អស់ស្តុក»។",
-q4:"តើទឹកខ្មៅ និងអាគ្រីលីកខុសគ្នាយ៉ាងដូចម្តេច?",r4:"គំនូរទឹកខ្មៅបង្កើតពីខ្សែ រូបរាងងងឹត និងស្រទាប់ស្រាលៗនៃស្រមោល។ គំនូរអាគ្រីលីកប្រើថ្នាំលាបជាស្រទាប់ពណ៌។ ទាំងពីរអាចជាគំនូរដើម ឬព្រីន។",
-q5:"តើខ្ញុំដឹងដោយរបៀបណាថាគំនូរនៅមាន?",r5:"គំនូរនីមួយៗបង្ហាញស្លាកមួយក្នុងចំណោមបី៖ នៅមាន បានកក់ ឬលក់រួច។ «បានកក់» មានន័យថាមានគេសុំទិញ ហើយស្ទូឌីយោកំពុងទុកឲ្យគាត់។ បើមិនច្បាស់ សូមផ្ញើសារសួរ។",
-q6:"តើខ្ញុំទិញគំនូរដោយរបៀបណា?",r6:"បើកគំនូរមួយដើម្បីមើលទំព័ររបស់វា ដែលមានតម្លៃ និងស្ថានភាព។ ដាក់គំនូរដើម ឬព្រីនក្នុងកន្ត្រក ឬចុចបញ្ជាទិញដើម្បីផ្ញើសារទៅស្ទូឌីយោ។ សារនោះរាយឈ្មោះគំនូរ និងថាអ្នកចង់បានគំនូរដើម ឬព្រីន ដូច្នេះអ្នកមិនចាំបាច់វាយអ្វីទេ។ ស្ទូឌីយោនឹងបញ្ជាក់តម្លៃ ការទូទាត់ និងការដឹកជូនជាមួយអ្នក។",
-c_title:"ទំនាក់ទំនង",c_intro:"ដើម្បីទិញ សូមដាក់គំនូរក្នុងកន្ត្រក ហើយផ្ញើបញ្ជីទៅស្ទូឌីយោ។ សម្រាប់សំណួរផ្សេងទៀត សូមផ្ញើសារមកស្ទូឌីយោ។",
-c_phone:"ទូរស័ព្ទ",c_email:"អ៊ីមែល",c_studio:"ស្ទូឌីយោ",c_loc:"សៀមរាប កម្ពុជា",
-f_text:"© Nak Noy Art Studio។ គំនូរទាំងអស់មានកម្មសិទ្ធិបញ្ញា ហាមចម្លង ឬប្រើឡើងវិញដោយគ្មានការអនុញ្ញាត។ ប្រវត្តិវិចិត្រករមកពី Phnom Penh Post (២០២១), Cambodgemag និង Tribe Art Gallery។",
-"Your cart":"កន្ត្រករបស់អ្នក",cart_empty:"កន្ត្រករបស់អ្នកទទេ",cart_empty_p:"បើកគំនូរមួយ ហើយជ្រើស «ដាក់ក្នុងកន្ត្រក»។",Total:"សរុប",name_ph:"ឈ្មោះរបស់អ្នក (មិនចាំបាច់)",
-cart_note:"បំពេញព័ត៌មានរបស់អ្នក ហើយចុចផ្ញើ។ ណយនឹងទទួលបានការបញ្ជាទិញតាមអ៊ីមែល ហើយឆ្លើយតបដើម្បីបញ្ជាក់ថាគំនូរនៅមាន ការទូទាត់ និងការដឹកជញ្ជូន។",
+q1:"តើគំនូរដើមជាអ្វី?",r1:"គំនូរដើមគឺជាស្នាដៃបែបប្រពៃណីតែមួយគត់ គ្មានពីរ ដែលខ្ញុំគូរដោយដៃផ្ទាល់។",
+q2:"តើគំនូរដើមមានវិញ្ញាបនបត្រទេ?",r2:"មាន។ គំនូរដើមទាំងអស់ត្រូវបានលក់ជាមួយវិញ្ញាបនបត្របញ្ជាក់ភាពពិតប្រាកដរបស់វា។",
+q3:"តើព្រីនជាអ្វី?",r3:"ព្រីនគឺជាច្បាប់ចម្លងចំនួនកំណត់នៃគំនូរមួយរបស់ខ្ញុំ។ គំនូរដើម និងព្រីនត្រូវបានរាយដោយឡែកពីគ្នា ហើយនីមួយៗមានទំព័រ តម្លៃ និងស្ថានភាពផ្ទាល់ខ្លួន។ ព្រីននីមួយៗមានចំនួនកំណត់ ហើយទំព័ររបស់វាបង្ហាញថាលក់បានប៉ុន្មាន និងនៅសល់ប៉ុន្មាន។ ពេលព្រីនចុងក្រោយត្រូវបានលក់អស់ វានឹងបង្ហាញថា «អស់ស្តុក»។",
+q4:"តើអាចដឹកជញ្ជូនទៅបរទេសបានទេ?",r4:"បាន។ ខ្ញុំបានផ្ញើស្នាដៃរបស់ខ្ញុំទៅទូទាំងពិភពលោកតាមរយៈប្រៃសណីយ៍ក្នុងស្រុក។",
+q5:"តើខ្ញុំដឹងដោយរបៀបណាថាគំនូរនៅមានលក់ឬទេ?",r5:"គំនូរនីមួយៗមានស្លាកមួយក្នុងចំណោមបី៖ នៅមាន បានកក់ ឬលក់រួច។ «បានកក់» មានន័យថាមានគេសុំទិញរួចហើយ ហើយស្ទូឌីយោកំពុងរក្សាទុកឲ្យគាត់។ បើអ្នកមិនច្បាស់ សូមផ្ញើសារមកខ្ញុំ។",
+q6:"តើខ្ញុំទិញគំនូរដោយរបៀបណា?",r6:"សូមបើកគំនូរមួយ ដើម្បីមើលទំព័ររបស់វា ដែលមានបង្ហាញតម្លៃ និងថាតើនៅមានលក់ឬអត់។ អ្នកអាចដាក់គំនូរដើម ឬព្រីនក្នុងកន្ត្រក ឬចុច «បញ្ជាទិញ» ដើម្បីផ្ញើសារទៅស្ទូឌីយោ។ សារនោះនឹងមានឈ្មោះគំនូរ និងបញ្ជាក់ថាអ្នកចង់បានគំនូរដើម ឬព្រីន ដូច្នេះអ្នកមិនចាំបាច់វាយអ្វីទេ។ ខ្ញុំនឹងបញ្ជាក់តម្លៃ ការទូទាត់ និងការដឹកជញ្ជូនជាមួយអ្នក។",
+c_title:"ទំនាក់ទំនង",c_intro:"ដើម្បីទិញ សូមដាក់គំនូរក្នុងកន្ត្រក រួចផ្ញើបញ្ជីទៅស្ទូឌីយោ។ ចំពោះសំណួរផ្សេងទៀត សូមផ្ញើសារមកស្ទូឌីយោ។",
+c_phone:"ទូរស័ព្ទ",c_email:"អ៊ីមែល",c_studio:"ស្ទូឌីយោ",c_loc:"សៀមរាប ប្រទេសកម្ពុជា",
+f_text:"© Nak Noy Art Studio។ គំនូរទាំងអស់មានកម្មសិទ្ធិបញ្ញា ហាមចម្លង ឬយកទៅប្រើឡើងវិញដោយគ្មានការអនុញ្ញាត។",
+"Your cart":"កន្ត្រករបស់អ្នក",cart_empty:"កន្ត្រករបស់អ្នកនៅទទេ",cart_empty_p:"សូមបើកគំនូរមួយ ហើយជ្រើសរើស «ដាក់ក្នុងកន្ត្រក»។",Total:"សរុប",name_ph:"ឈ្មោះរបស់អ្នក (មិនចាំបាច់)",
+cart_note:"សូមបំពេញព័ត៌មានរបស់អ្នក រួចចុច «ផ្ញើ»។ ណយនឹងទទួលការបញ្ជាទិញរបស់អ្នកតាមអ៊ីមែល ហើយនឹងឆ្លើយតបវិញ ដើម្បីបញ្ជាក់ថាគំនូរនៅមានលក់ ការទូទាត់ និងការដឹកជញ្ជូន។",
 "Send by":"ផ្ញើតាម","text message":"សារ SMS",email:"អ៊ីមែល","Copy message":"ចម្លងសារ",Remove:"ដកចេញ",
 hello:"សួស្តី ណាក់ ណយ ខ្ញុំចង់ទិញ៖",myname:"ឈ្មោះខ្ញុំ",pay:"សូមប្រាប់ខ្ញុំពីរបៀបទូទាត់។",subject:"សំណើបញ្ជាទិញពីគេហទំព័រ Nak Noy Art Studio"}};
 
