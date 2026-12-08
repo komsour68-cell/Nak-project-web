@@ -160,7 +160,6 @@ dialog::backdrop{background:rgba(10,14,22,.6)}
 .sart img{display:block;width:100%;height:100%;object-fit:contain;-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
 .scard:hover .sart{opacity:.9}
 .scard h3{font-size:17px;margin:12px 0 0;width:0;min-width:100%;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media (max-width:760px){.sart{height:240px}.stripscroll{gap:14px}}
 #dlg{width:100%;height:100%;max-width:none;max-height:none;margin:0}
 #dlg .dlg{min-height:100vh;min-height:100dvh;align-items:center}
 #dlg .info{padding:72px 56px 48px}
@@ -254,13 +253,38 @@ html[lang="km"] body{line-height:1.9}
 .more{margin-top:-20px;padding-bottom:60px}
 }
 
-/* Mobile spacing: keep the home-page painting carousel compact */
+/* Mobile spacing: keep the home-page painting carousel compact and side-by-side */
 @media (max-width:760px){
   .strip{padding:32px 0 18px}
   .striphead{margin-bottom:16px}
-  .stripscroll{padding-bottom:4px;scrollbar-width:none}
+  .stripscroll{
+    display:flex;
+    flex-wrap:nowrap;
+    gap:14px;
+    padding-bottom:6px;
+    scroll-snap-type:x mandatory;
+    scrollbar-width:none;
+  }
   .stripscroll::-webkit-scrollbar{display:none}
-  .sart{height:clamp(180px,58vw,220px)}
+  .scard{
+    flex:0 0 auto;
+    width:168px;
+    scroll-snap-align:start;
+  }
+  .scard:has(.sart.sq){width:210px}
+  .scard:has(.sart.land){width:255px}
+  .sart{
+    width:100%;
+    height:210px;
+    aspect-ratio:auto;
+  }
+  .scard h3{
+    width:100%;
+    font-size:15px;
+    margin-top:8px;
+  }
+  .relrow .scard{width:150px}
+  .relrow .sart{height:185px}
   .insp{padding:32px 0 20px}
   .strip,.stripscroll{overflow-anchor:none}
 }
@@ -822,7 +846,11 @@ function renderStrip(){
 }
 (function(){
   const box=document.getElementById("stripScroll");
-  const by=d=>box.scrollBy({left:d*Math.max(240,box.clientWidth*.8),behavior:(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)?"auto":"smooth"});
+  const by=d=>{
+    const card=box.querySelector(".scard");
+    const step=window.innerWidth<=760&&card?(card.offsetWidth+14):Math.max(240,box.clientWidth*.8);
+    box.scrollBy({left:d*step,behavior:(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)?"auto":"smooth"});
+  };
   document.getElementById("sPrev").onclick=()=>by(-1);
   document.getElementById("sNext").onclick=()=>by(1);
 })();
