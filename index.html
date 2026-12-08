@@ -253,6 +253,17 @@ html[lang="km"] body{line-height:1.9}
 .count{padding-bottom:18px}
 .more{margin-top:-20px;padding-bottom:60px}
 }
+
+/* Mobile spacing: keep the home-page painting carousel compact */
+@media (max-width:760px){
+  .strip{padding:32px 0 18px}
+  .striphead{margin-bottom:16px}
+  .stripscroll{padding-bottom:4px;scrollbar-width:none}
+  .stripscroll::-webkit-scrollbar{display:none}
+  .sart{height:clamp(180px,58vw,220px)}
+  .insp{padding:32px 0 20px}
+  .strip,.stripscroll{overflow-anchor:none}
+}
 </style>
 </head>
 <body>
@@ -354,10 +365,10 @@ const HERO_IMAGE="photos/home_page_hero.jpg";
 
 const PAINTINGS=[
 {slug:"mother-earth",title:"Mother earth",titleKm:"ម្តាយផែនដី",medium:"Acrylic on canvas",media:["Acrylic"],size:"40 x40 cm",shape:"square",seed:1,print:{price:75,size:"40 x40 cm",edition:30,sold:7},imgs:["photos/mother-earth-1.jpg"],meaning:""},
-{slug:"a-girl-with-a-giant-ibis",title:"A Girl with a giant ibis",titleKm:"ក្មេងស្រី និង សត្វត្រយងយក្ស",medium:"Acrylic on canvas",media:["Acrylic"],size:"100 x 120 cm",shape:"portrait",seed:2,print:{price:170,size:"100 x 120 cm",edition:30,sold:1},imgs:["photos/a-girl-with-a-giant-ibis-1.jpg"],meaning:""},
+{slug:"a-girl-with-a-giant-ibis",title:"A Girl with a giant ibis",titleKm:"ក្មេងស្រី និងត្មាតយក្ស",medium:"Acrylic on canvas",media:["Acrylic"],size:"100 x 120 cm",shape:"portrait",seed:2,print:{price:170,size:"100 x 120 cm",edition:30,sold:1},imgs:["photos/a-girl-with-a-giant-ibis-1.jpg"],meaning:""},
 {slug:"romdule",title:"Romdule",titleKm:"រំដួល",medium:"Acrylic on canvas",media:["Acrylic"],size:"50 x 50 cm",shape:"square",seed:3,print:{price:75,size:"50 x 50 cm",edition:30,sold:6},imgs:["photos/Romdule-1.jpg",],meaning:""},
 {slug:"love-heals",title:"Love Heals",titleKm:"ក្តីស្រឡាញ់ព្យាបាលចិត្ត",medium:"Acrylic on canvas",media:["Acrylic"],size:"40 x40 cm",shape:"square",seed:4,print:{price:75,size:"40 x40 cm",edition:30,sold:9},imgs:["photos/love-heals-1.jpg"],meaning:""},
-{slug:"butterfly-pea",title:"Butterfly pea",titleKm:"ផ្កាមេអំបៅ",medium:"Acrylic on canvas",media:["Acrylic"],size:"50 x 50 cm",shape:"square",seed:5,print:{price:75,size:"50 x 50 cm",edition:30,sold:5},imgs:["photos/butterfly-pea-1.jpg"],meaning:""},
+{slug:"butterfly-pea",title:"Butterfly pea",titleKm:"ផ្កាអញ្ជន",medium:"Acrylic on canvas",media:["Acrylic"],size:"50 x 50 cm",shape:"square",seed:5,print:{price:75,size:"50 x 50 cm",edition:30,sold:5},imgs:["photos/butterfly-pea-1.jpg"],meaning:""},
 {slug:"goddest-soma",title:"Goddest SOMA",titleKm:"ទេពធីតាសោមា",medium:"Acrylic on canvas",media:["Acrylic"],size:"40 x 50 cm",shape:"portrait",seed:6,print:{price:120,size:"40 x 50 cm",edition:30,sold:1},imgs:["photos/queen-soma-1.jpg"],meaning:""},
 {slug:"crossing-the-river-of-hope",title:"Crossing the river of hope",titleKm:"ឆ្លងកាត់ទន្លេនៃក្តីសង្ឃឹម",medium:"Acrylic on canvas",media:["Acrylic"],size:"52.7 x 70cm",shape:"portrait",seed:7,print:{price:200,size:"52.7 x 70cm",edition:30,sold:0},imgs:["photos/crossing-the-river-of-hope-1.jpg"],meaning:""},
 {slug:"reaching-for-the-lights",title:"Reaching for the lights",titleKm:"ឈោងរកពន្លឺ",medium:"Acrylic on canvas",media:["Acrylic"],size:"100 x 120 cm",shape:"portrait",seed:8,original:{price:2500,status:"available"},imgs:["photos/Reaching-for.jpg"],meaning:""},
@@ -458,6 +469,8 @@ function drawFooter(){
 }
 
 function applyLang(){
+  // Keep the reader at the same vertical position while translated text reflows.
+  const pageY=window.scrollY;
   document.documentElement.lang=LANG;
   document.querySelectorAll("[data-i18n]").forEach(el=>{if(el.dataset.en===undefined)el.dataset.en=el.textContent;el.textContent=LANG==="km"&&T.km[el.dataset.i18n]?T.km[el.dataset.i18n]:el.dataset.en;});
   document.querySelectorAll("[data-i18n-ph]").forEach(el=>{el.placeholder=t(el.dataset.i18nPh);});
@@ -467,6 +480,7 @@ function applyLang(){
   if(dlg.open && location.hash.startsWith("#painting/")){
     openItem(location.hash.slice("#painting/".length));
   }
+  requestAnimationFrame(()=>window.scrollTo(0,pageY));
 }
 
 document.getElementById("langBtn").onclick=()=>{LANG=LANG==="km"?"en":"km";try{localStorage.setItem("nn_lang",LANG);}catch(_){}applyLang();};
@@ -778,12 +792,33 @@ function artBox(p,big,k){
 }
 
 function renderStrip(){
-  const box=document.getElementById("stripScroll");if(!box)return;const keep=box.scrollLeft;
+  const box=document.getElementById("stripScroll");if(!box)return;
+  const boxRect=box.getBoundingClientRect();
+  const visible=[...box.querySelectorAll(".scard")].find(card=>{
+    const r=card.getBoundingClientRect();
+    return r.right>boxRect.left+1;
+  });
+  const anchorSlug=visible?.dataset.slug||"";
+  const anchorOffset=visible?visible.getBoundingClientRect().left-boxRect.left:0;
+  const oldScroll=box.scrollLeft;
+
   box.innerHTML=PAINTINGS.filter(p=>(p.imgs&&p.imgs.length)||p.img).map(p=>{
     const it=ITEMS.find(x=>x.p===p);if(!it)return"";
-    return `<a class="scard" href="${itemUrl(it)}" aria-label="${esc(ttl(p))}"><div class="sart${p.shape==="landscape"?" land":p.shape==="square"?" sq":""}">${slidesOf(p)[0]}${soldTag(p,it.k)}</div><h3>${esc(ttl(p))}</h3></a>`;
+    return `<a class="scard" data-slug="${p.slug}" href="${itemUrl(it)}" aria-label="${esc(ttl(p))}"><div class="sart${p.shape==="landscape"?" land":p.shape==="square"?" sq":""}">${slidesOf(p)[0]}${soldTag(p,it.k)}</div><h3>${esc(ttl(p))}</h3></a>`;
   }).join("");
-  box.scrollLeft=keep;
+
+  // Restore the same painting at the same horizontal position after rebuilding.
+  box.style.scrollBehavior="auto";
+  requestAnimationFrame(()=>{
+    const anchor=[...box.querySelectorAll(".scard")].find(card=>card.dataset.slug===anchorSlug);
+    if(anchor){
+      const newOffset=anchor.getBoundingClientRect().left-box.getBoundingClientRect().left;
+      box.scrollLeft+=newOffset-anchorOffset;
+    }else{
+      box.scrollLeft=oldScroll;
+    }
+    box.style.removeProperty("scroll-behavior");
+  });
 }
 (function(){
   const box=document.getElementById("stripScroll");
