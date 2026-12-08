@@ -242,6 +242,17 @@ html[lang="km"] body{line-height:1.9}
 .hero .btn{color:#fff;border-color:#fff;font-size:13px;padding:11px 16px;margin:0 8px 6px 0}
 .hero .btn.solid{background:#E5B54E;color:#141414;border-color:#E5B54E}
 }
+/* Phone: painting list in 2 columns with small gaps, so there is much less scrolling */
+@media (max-width:560px){
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px;padding-bottom:56px}
+.card h3{font-size:16px;margin:10px 0 2px;line-height:1.3}
+.card .meta{font-size:13px}
+.card .line{grid-template-columns:1fr;gap:3px;margin-top:6px}
+.card .line .price{font-size:17px}
+.card .st{white-space:normal;font-size:13px}
+.count{padding-bottom:18px}
+.more{margin-top:-20px;padding-bottom:60px}
+}
 </style>
 </head>
 <body>
