@@ -203,6 +203,14 @@ dialog::backdrop{background:rgba(10,14,22,.6)}
 .dlg .nophoto{min-height:320px}
 .info{padding:38px}
 .info h2{font-size:32px;font-weight:500;margin:8px 0 12px}
+.surf{margin:0 0 22px}
+.surf-l{font-size:14px;color:var(--mute);margin:0 0 8px}
+.surf-b{display:flex;flex-wrap:wrap;gap:10px}
+.sopt{font:500 15px/1.2 var(--sans);color:var(--mute);background:transparent;border:1px solid rgba(243,239,230,.28);padding:12px 20px;min-width:132px;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left}
+.sopt small{font:400 14px/1 var(--sans);color:var(--mute)}
+.sopt:hover{color:var(--fg)}
+.sopt[aria-pressed="true"]{color:var(--fg);border-color:var(--fg)}
+.sopt:focus-visible{outline:1.5px solid var(--accent);outline-offset:3px}
 .facts{display:grid;grid-template-columns:auto 1fr;gap:6px 24px;margin:22px 0;font-size:15px}
 .facts dt{color:var(--mute)}.facts dd{margin:0}
 .info h3{font-size:19px;margin-bottom:6px}
@@ -333,7 +341,9 @@ html[lang="km"] body{line-height:1.9}
     </section>
     <section class="insp">
       <h2 data-i18n="i_title">My inspiration</h2>
-      <div class="row"><h3 data-i18n="i1h"></h3><p data-i18n="i1p">Every brushstroke I make carries the legacy of the women who raised me. My mother and sisters are my greatest inspirations as an artist. Their strength, independence, and devotion paved the way for my journey to create my artworks centered on female empowerment. I still vividly remembered my first visit to Angkor Wat, where I fell in love with the tiny, intricate carvings etched into the temple walls.  I adapted my art style similar to my ancestors by mimicking nature elements like flowers, vines, leaves and natural gemstones. Most of my pieces establish directly from my imagination, usually beginning as small sketches before evolving on the canvas. The stories are based mainly on family connections, Cambodian culture, and raising awareness for endangered wildlife, while frequently returning to favorite themes like Mother Earth and mythical Khmer goddesses. As a self-taught artist, every experiment with different styles and materials teaches me something new. It’s allowing me to bridge between traditional Khmer spirit with a contemporary voice. </p></div>
+      <div class="row"><h3 data-i18n="i1h"></h3><p data-i18n="i1p">Every brushstroke I make carries the legacy of the women who raised me. My mother and sisters are my greatest inspirations as an artist. Their strength, independence and devotion have inspired my journey as an artist, creating works centred on female empowerment. I still vividly remember my first visit to Angkor Wat, where I fell in love with the tiny, intricate carvings etched into the temple walls. I developed my art style by drawing inspiration from my ancestors and incorporating natural elements like flowers, vines, leaves and gemstones. Most of my pieces come directly from my imagination, usually beginning as small sketches before evolving on the canvas.
+Nak
+Through my art, I tell stories about family connections and Cambodian culture, while also raising awareness of endangered wildlife. I frequently return to my favourite themes, such as Mother Earth and mythical Khmer goddesses. As a self-taught artist, every experiment with different styles and materials teaches me something new, allowing me to connect the traditional Khmer spirit with a contemporary voice.</p></div>
       
     </section>
     <p class="closing" data-i18n="closing">Every painting in the studio has its own story. You can read it beside the work.</p>
@@ -360,11 +370,13 @@ html[lang="km"] body{line-height:1.9}
     <div class="about">
       <div class="portrait" id="artistPhoto">Artist photo goes here</div>
       <div>
-        <p data-i18n="a1">I was born in Siem Reap back in 1999, and honestly, art has been the only thing on my mind for as long as I can remember. When I was growing up, I was pretty much obsessed if I wasn’t drawing on paper, I was painting all over the walls of my family’s farm! I kept that energy all through school, and even today, my passion for art is what keeps me going. It’s my happy place, a world filled with hope, beauty, and love that I can escape into whenever life gets a bit messy.</p>
-        <p data-i18n="a2">As a self-taught artist, I love playing with metaphors and symbolism. Over time, I’ve developed a style that I’m proud to say is uniquely mine. You’ll notice that I often focus on strong women and female empowerment. That’s because I’m so inspired by the incredible Khmer women in my own life, especially my mom and my sisters. Wildlifes and Cambodian natural landscapes also included on a lot of my artworks. I love using intricate costumes and jewelry in my work to show off my ideas of independence and inner beauty.</p>
-        <p data-i18n="a3">I’ve been lucky enough to share my work across Cambodia at some amazing spots like:</p>
+        <p data-i18n="a1">I was born in Siem Reap in 1999, and honestly, art has been on my mind for as long as I can remember. Growing up, I was completely obsessed with drawing and painting. If I wasn't drawing on paper, I was painting all over the walls of my family's farm! I carried that passion with me throughout my school years, and even today, art remains what keeps me going. It's my happy place: a world filled with hope, beauty and love that I can escape into whenever life gets a little messy.
+.</p>
+        <p data-i18n="a2">As a self-taught artist, I love experimenting with metaphors and symbolism. Over time, I've developed a style that I'm proud to call uniquely my own. You'll notice that my work often focuses on strong women and female empowerment. This is because I'm deeply inspired by the incredible Khmer women in my own life, especially my mother and sisters.</p>
+        <p data-i18n="a2b">Wildlife and Cambodia's natural landscapes are also recurring themes in many of my artworks. I love incorporating intricate costumes and jewellery into my paintings to express my ideas of independence and inner beauty.</p>
+        <p data-i18n="a3">I’ve been lucky enough to showcase my work at some amazing venues across Cambodia at some amazing spots like:</p>
         <p data-i18n="a4">Rosewood, Hyatt Regency, Seekers Spirit House, Raffles Grand Hotel D’Angkor, Malis Restaurant</p>
-        <p data-i18n="a5">I’ve even had the chance to join group shows in London and Paris, which was an incredible experience</p>
+        <p data-i18n="a5">I’ve even had the opportunity to participate in group shows in London and Paris, which was an incredible experience</p>
       </div>
     </div>
   </section>
@@ -373,7 +385,7 @@ html[lang="km"] body{line-height:1.9}
     <h1 class="page-title" data-i18n="q_title">Questions about us</h1>
     <details><summary data-i18n="q1">What is an original painting?</summary><p data-i18n="r1">An original painting is a unique traditional one-of-a-kind artwork hand painted directly by me.</p></details>
     <details><summary data-i18n="q2">Does an original come with a certificate?</summary><p data-i18n="r2">Yes, all original artworks are sold together with its own certificate of authenticity.</p></details>
-    <details><summary data-i18n="q3">What is a print?</summary><p data-i18n="r3">A print is a limited-edition reproduction of one of my paintings. Originals and prints are listed separately, each has its own page, price and status. Each print edition has a fixed number of prints, and its page shows how many are sold and how many remain. When the last print is sold, it shows Sold out.</p></details>
+    <details><summary data-i18n="q3">What is a print?</summary><p data-i18n="r3">A print is a limited-edition reproduction of one of my paintings. Prints are made on paper or on canvas, depending on the painting, and some paintings come in both. Choose the surface on the painting's page, because the price, size and number left can differ. Originals and prints are listed separately, each has its own page, price and status. Each print edition has a fixed number of prints, and its page shows how many are sold and how many remain. When the last print is sold, it shows Sold out.</p></details>
     <details><summary data-i18n="q4">Is oversea shipping available?</summary><p data-i18n="r4">	Yes, I have shipped my artworks all over the world throughout my local post office.</p></details>
     <details><summary data-i18n="q5">How do I know if a painting is still available?</summary><p data-i18n="r5">Every painting shows one of three labels: Available, Reserved or Sold. Reserved means someone has asked to buy it and the studio is holding it for them. If you are unsure, send me a message.</p></details>
     <details><summary data-i18n="q6">How do I buy a painting?</summary><p data-i18n="r6">Open a painting to see its own page with the price and availability. Add the original or the print to your cart, or press Order to message the studio. The message names the painting and whether you want the original or the print, so you do not need to type anything. I will confirm the price, payment and delivery with you.</p></details>
@@ -430,6 +442,10 @@ const ARTIST_PHOTOS=["photos/26-selfportraid-1.jpg","photos/Artist-2.jpg"];
 const HOME_IMAGE="photos/home page/front-cover-2.jpg";
 const HERO_IMAGE="photos/home_page_hero.jpg";
 
+// PRINT ON PAPER AND/OR CANVAS: give a print one option per surface, each with its own price, size and edition. Example:
+// print:{options:[{surface:"paper",price:170,size:"50 x 70 cm",edition:30,sold:0},{surface:"canvas",price:260,size:"50 x 70 cm",edition:20,sold:0}]}
+// A print with just one surface: print:{options:[{surface:"canvas",price:..,size:"..",edition:..,sold:0}]}
+// A plain print:{price:..,size:"..",edition:..,sold:0} still works as before.
 const PAINTINGS=[
 {slug:"mother-earth",title:"Mother earth",titleKm:"ម្តាយផែនដី",medium:"Acrylic on canvas",media:["Acrylic"],size:"40 x40 cm",shape:"square",seed:1,print:{price:75,size:"40 x40 cm",edition:30,sold:7},imgs:["photos/mother-earth-1.jpg"],meaning:""},
 {slug:"a-girl-with-a-giant-ibis",title:"A Girl with a giant ibis",titleKm:"ក្មេងស្រី និង ត្រយោងយក្ស",medium:"Acrylic on canvas",media:["Acrylic"],size:"100 x 120 cm",shape:"portrait",seed:2,print:{price:170,size:"100 x 120 cm",edition:30,sold:1},imgs:["photos/a-girl-with-a-giant-ibis-1.jpg"],meaning:""},
@@ -440,9 +456,9 @@ const PAINTINGS=[
 {slug:"crossing-the-river-of-hope",title:"Crossing the river of hope",titleKm:"ឆ្លងកាត់ទន្លេនៃក្តីសង្ឃឹម",medium:"Acrylic on canvas",media:["Acrylic"],size:"52.7 x 70cm",shape:"portrait",seed:7,print:{price:200,size:"52.7 x 70cm",edition:30,sold:0},imgs:["photos/crossing-the-river-of-hope-1.jpg"],meaning:""},
 {slug:"reaching-for-the-lights",title:"Reaching for the lights",titleKm:"ឈោងរកពន្លឺ",medium:"Acrylic on canvas",media:["Acrylic"],size:"100 x 120 cm",shape:"portrait",seed:8,original:{price:2500,status:"available"},imgs:["photos/Reaching-for.jpg"],meaning:""},
 {slug:"tribe",title:"Tribe",titleKm:"កុលសម្ព័ន្ធ",medium:"Acrylic on canvas",media:["Acrylic"],size:"100 x 120 cm",shape:"portrait",seed:9,original:{price:2500,status:"available"},imgs:["photos/tribe-1.jpg"],meaning:""},
-{slug:"hometown",title:"Hometown",titleKm:"ស្រុកកំណើត",medium:"Ink and watercolor on paper",media:["Ink","Watercolor"],size:"37.5 x 55 cm",shape:"portrait",seed:10,print:{price:900,size:"37.5 x 55 cm",edition:null,sold:0},imgs:["photos/hometown-1.jpg"],meaning:""},
+{slug:"hometown",title:"Hometown",titleKm:"ស្រុកកំណើត",medium:"Ink and watercolor on paper",media:["Ink","Watercolor"],size:"37.5 x 55 cm",shape:"portrait",seed:10,original:{price:900,status:"available"},imgs:["photos/hometown-1.jpg"],meaning:""},
 {slug:"a-tender-shield",title:"A tender shield",titleKm:"ខែលដ៏ទន់ភ្លន់",medium:"Acrylic on canvas",media:["Acrylic"],size:"50 x 70 cm",shape:"portrait",seed:11,original:{price:1200,status:"available"},imgs:["photos/a-tender-shield-1.jpg"],meaning:""},
-{slug:"flourish",title:"Flourish",titleKm:"រីកចម្រើន",medium:"Acrylic on canvas",media:["Acrylic"],size:"37.5 x 55 cm",shape:"portrait",seed:12,print:{price:900,size:"37.5 x 55 cm",edition:null,sold:0},imgs:["photos/flourish-1.jpg"],meaning:""},
+{slug:"flourish",title:"Flourish",titleKm:"រីកចម្រើន",medium:"print on canvas",media:["Ink"],size:"70 x 50 cm",shape:"portrait",seed:12,print:{options:[{surface:"canvas",price:180,size:"50 x 70 cm",edition:30,sold:0}]},imgs:["photos/flourish-1.jpg"],meaning:""},
 {slug:"the-morning-ritule",title:"The Morning Ritule",titleKm:"ពិធីប្រចាំព្រឹក",medium:"Acrylic on canvas",media:["Acrylic"],size:"100 x 120 cm",shape:"portrait",seed:13,original:{price:2500,status:"available"},imgs:["photos/moring-ritual-1.jpg"],meaning:""},
 {slug:"herstory",title:"Herstory",titleKm:"ប្រវត្តិរបស់នាង",medium:"Ink on paper",media:["Ink"],size:"50 x 70 cm",shape:"portrait",seed:14,print:{price:170,size:"50 x 70 cm",edition:30,sold:1},imgs:["photos/herstory-ink-1.jpg"],meaning:""},
 {slug:"rumor",title:"Rumor",titleKm:"ពាក្យចចាមអារ៉ាម",medium:"Acrylic on canvas",media:["Acrylic"],size:"100 x 100 cm",shape:"square",seed:15,original:{price:2000,status:"available"},imgs:["photos/rumor-1.jpg"],meaning:""},
@@ -459,30 +475,38 @@ const PAINTINGS=[
 {slug:"flower-garden",title:"Flower Garden",titleKm:"សួនផ្កា",medium:"Ink and watercolor on paper",media:["Ink","Watercolor"],size:"37.5 x 55 cm",shape:"portrait",seed:26,original:{price:900,status:"available"},imgs:["photos/flower-garden-1.jpg"],meaning:""},
 {slug:"the-three-wise",title:"The Three wise",titleKm:"អ្នកប្រាជ្ញទាំងបី",medium:"Acrylic on canvas",media:["Acrylic"],size:"100 x 120 cm x3",shape:"portrait",seed:27,original:{price:5500,status:"available"},imgs:["photos/The-3-wise-hear.jpg","photos/The-3-wise-see.jpg","photos/The-3-wise-speak.jpg"],meaning:""},
 {slug:"look-deep-inside",title:"Look Deep Inside",titleKm:"មើលឲ្យជ្រៅទៅក្នុងខ្លួន",medium:"Acrylic on canvas",media:["Acrylic"],size:"100 x 80 cm",shape:"portrait",seed:28,original:{price:1600,status:"available"},imgs:["photos/look-deep-in-side-1.jpg"],meaning:""},
-{slug:"luck",title:"Luck",titleKm:"សំណាង",medium:"Acrylic on canvas",media:["Acrylic"],size:"100 x 80 cm",shape:"portrait",seed:29,original:{price:1600,status:"available"},imgs:["photos/luck-1.jpg"],meaning:""},
+{slug:"luck",title:"Luck",titleKm:"សំណាង",medium:"Acrylic on canvas",media:["Acrylic"],size:"100 x 80 cm",shape:"portrait",seed:29,print:{options:[{surface:"canvas",price:170,size:"60 x 50 cm",edition:30,sold:0}]},imgs:["photos/luck-1.jpg"],meaning:""},
 {slug:"blessing",title:"Blessing",titleKm:"ពរជ័យ",medium:"Ink on paper",media:["Ink"],size:"56 x76 cm",shape:"portrait",seed:30,original:{price:1800,status:"available"},imgs:["photos/blessing-1.jpg"],meaning:""},
 {slug:"sisterhood",title:"Sisterhood",titleKm:"ចំណងបងប្អូនស្រី",medium:"Ink on paper",media:["Ink"],size:"50 x 70 cm",shape:"portrait",seed:31,print:{price:170,size:"50 x 70 cm",edition:30,sold:1},imgs:["photos/sisiterhood-1.jpg"],meaning:""},
 {slug:"natural-haritage",title:"Natural Haritage",titleKm:"បេតិកភណ្ឌធម្មជាតិ",medium:"Acrylic on canvas",media:["Acrylic"],size:"50 x 60 cm",shape:"portrait",seed:32,print:{price:170,size:"50 x 60 cm",edition:30,sold:1},imgs:["photos/natural-haritage-1.jpg"],meaning:""},
 {slug:"time-machine",title:"Time machine",titleKm:"ម៉ាស៊ីនពេលវេលា",medium:"Ink and watercolor on paper",media:["Ink","Watercolor"],size:"56 x 76 cm",shape:"portrait",seed:33,original:{price:1800,status:"available"},imgs:["photos/time-machine-1.jpg"],meaning:""},
 {slug:"song-of-a-thousand-birds",title:"Song of a thousand birds",titleKm:"បទចម្រៀងនៃបក្សីមួយពាន់",medium:"Acrylic on canvas",media:["Acrylic"],size:"50 x 60 cm",shape:"portrait",seed:34,print:{price:180,size:"50 x 60 cm",edition:30,sold:0},imgs:["photos/song-of-a-thousand-birds-1.jpg"],meaning:""},
 {slug:"curiousity",title:"Curiousity",titleKm:"ការចង់ដឹងចង់ឃើញ",medium:"Acrylic on canvas",media:["Acrylic"],size:"50 x 60 cm",shape:"portrait",seed:35,print:{price:180,size:"50 x 60 cm",edition:30,sold:0},imgs:["photos/Curiusity-1.jpg"],meaning:""},
-{slug:"pride",title:"Pride",titleKm:"មោទនភាព",medium:"Acrylic on canvas",media:["Acrylic"],size:"45 x 77 cm",shape:"portrait",seed:36,original:{price:2000,status:"available"},imgs:["photos/pride-1.jpg"],meaning:""},
+{slug:"pride",title:"Pride",titleKm:"មោទនភាព",medium:"Ink on paper",media:["Ink"],size:"45 x 77 cm",shape:"portrait",seed:36,original:{price:2000,status:"available"},imgs:["photos/pride-1.jpg"],meaning:""},
 {slug:"i-see-love",title:"I see love",titleKm:"ខ្ញុំឃើញក្តីស្រឡាញ់",medium:"Acrylic on canvas",media:["Acrylic"],size:"50 x 70 cm",shape:"portrait",seed:37,print:{price:170,size:"50 x 70 cm",edition:30,sold:1},imgs:["photos/i-see-love-1.jpg"],meaning:""},
 {slug:"god-is-a-woman",title:"God is a woman",titleKm:"ព្រះជាស្ត្រី",medium:"Acrylic on canvas",media:["Acrylic"],size:"100 x 100 cm",shape:"square",seed:38,original:{price:2300,status:"available"},imgs:["photos/god-is-a-woman-1.jpg"],meaning:""},
 {slug:"opinious",title:"OPINIOUS",titleKm:"យោបល់",medium:"Acrylic on canvas",media:["Acrylic"],size:"73 x 105 cm",shape:"portrait",seed:39,original:{price:2200,status:"available"},imgs:["photos/opinious-1.jpg"],meaning:""},
 {slug:"mother-earth-2023",title:"Mother Earth ( 2023)",titleKm:"ម្តាយផែនដី (២០២៣)",medium:"Acrylic on canvas",media:["Acrylic"],size:"50 x 50 cm",shape:"portrait",seed:40,original:{price:1200,status:"available"},imgs:["photos/mother-earth-first-1.jpg"],meaning:""},
 {slug:"mother-earth-halo",title:"Mother Earth ( Halo)",titleKm:"ម្តាយផែនដី (រស្មី)",medium:"Acrylic on canvas",media:["Acrylic"],size:"40 x 60 cm",shape:"portrait",seed:41,print:{price:150,size:"40 x 60 cm",edition:30,sold:0},imgs:["photos/Mother-earth-Halo.jpg"],meaning:""},
-{slug:"survivor",title:"Survivor",titleKm:"អ្នករួចជីវិត",medium:"Acrylic on canvas",media:["Acrylic"],size:"",shape:"portrait",seed:42,print:{price:null,size:"",edition:40,sold:2},imgs:["photos/survivor-1.jpg"],meaning:""},
+{slug:"survivor",title:"Survivor",titleKm:"អ្នករួចជីវិត",medium:"Acrylic on canvas",media:["Acrylic"],size:"",shape:"portrait",seed:42,print:{price:45,size:"A4",edition:40,sold:2},imgs:["photos/survivor-1.jpg"],meaning:""},
 {slug:"herstory-original",title:"Herstory",titleKm:"ប្រវត្តិរបស់នាង",medium:"Acrylic on canvas",media:["Acrylic"],size:"100 x 120 cm",shape:"landscape",seed:43,original:{price:2200,status:"available"},imgs:["photos/herstory-acrylic-1.jpg"],meaning:""},
 {slug:"siem-reap",title:"Siem Reap",titleKm:"សៀមរាប",medium:"Acrylic on canvas",media:["Acrylic"],size:"100 x 120 cm",shape:"portrait",seed:44,original:{price:3000,status:"available"},imgs:["photos/siem-reap-1.jpg"],meaning:""},
-
+{slug:"tribe",title:"Tribe",titleKm:"កុលសម្ព័ន្ធ",medium:"Acrylic on canvas",media:["Acrylic"],size:"50 x 60 cm",shape:"portrait",seed:45,print:{options:[{surface:"canvas",price:180,size:"50 x 60 cm",edition:30,sold:0}]},imgs:["photos/tribe-1.jpg"],meaning:""},
+{slug:"hometown",title:"Hometown",titleKm:"ស្រុកកំណើត",medium:"Ink and watercolor on paper",media:["Ink","Watercolor"],size:"37.5 x 55 cm",shape:"portrait",seed:46,print:{options:[{surface:"paper",price:45,size:"A4",edition:30,sold:0}]},imgs:["photos/hometown-1.jpg"],meaning:""},
+{slug:"the-morning-ritule",title:"The Morning Ritule",titleKm:"ពិធីប្រចាំព្រឹក",medium:"Acrylic on canvas",media:["Acrylic"],size:" 50x 60 cm",shape:"portrait",seed:47,print:{options:[{surface:"canvas",price:180,size:"50 x 60 cm",edition:30,sold:1}]},imgs:["photos/moring-ritual-1.jpg"],meaning:""},
+{slug:"the-three-wise",title:"The Three wise",titleKm:"អ្នកប្រាជ្ញទាំងបី",medium:"Acrylic on canvas",media:["Acrylic"],size:"100 x 120 cm x3",shape:"portrait",seed:48,print:{options:[{surface:"canvas",price:450,size:"50 x 60 cm x3",edition:30,sold:0}]},imgs:["photos/The-3-wise-hear.jpg","photos/The-3-wise-see.jpg","photos/The-3-wise-speak.jpg"],meaning:""},
+{slug:"flower-garden",title:"Flower Garden",titleKm:"សួនផ្កា",medium:"Ink and watercolor on paper",media:["Ink","Watercolor"],size:"37.5 x 55 cm",shape:"portrait",seed:49,print:{options:[{surface:"paper",price:50,size:"50 x 60 cm",edition:40,sold:0}]},imgs:["photos/flower-garden-1.jpg"],meaning:""},
+{slug:"shepherd",title:"Shepherd",titleKm:"អ្នកប្រដៅ",medium:"Acrylic on canvas",media:["Acrylic"],size:"50 X 50 cm",shape:"portrait",seed:49,print:{options:[{surface:"canvas",price:120,size:"50 x 50 cm",edition:30,sold:0}]},imgs:["photos/shapherd.jpg"],meaning:""},
 ];
 
 const mediaOf=p=>p.media||[p.medium];
-const rem=p=>p.print?(p.print.edition==null?Infinity:Math.max(0,p.print.edition-Math.min(p.print.sold||0,p.print.edition))):0;
-const leftText=p=>Number.isFinite(rem(p))?rem(p)+" "+t("left"):t("Available");
+// A print can have one option per surface (paper / canvas). A plain print:{price,size,edition,sold} still works.
+const pOpts=p=>!p.print?[]:(p.print.options&&p.print.options.length?p.print.options:[p.print]);
+const remOf=e=>e.edition==null?Infinity:Math.max(0,e.edition-Math.min(e.sold||0,e.edition));
+const rem=(p,e)=>e?remOf(e):pOpts(p).reduce((a,x)=>a+remOf(x),0);
+const leftText=(p,e)=>{if(!e&&pOpts(p).length>1)return t("Available");const r=rem(p,e);return Number.isFinite(r)?r+" "+t("left"):t("Available");};
 const oAvail=p=>!!p.original&&p.original.status==="available";
-const pAvail=p=>!!p.print&&rem(p)>0;
+const pAvail=(p,e)=>!!p.print&&(e?remOf(e)>0:pOpts(p).some(x=>remOf(x)>0));
 const allGone=p=>!(p.original&&p.original.status!=="sold")&&!pAvail(p);
 
 let LANG="en";
@@ -516,7 +540,7 @@ a5:"ខ្ញុំថែមទាំងមានឱកាសចូលរួម�
 q_title:"សំណួរអំពីយើង",
 q1:"តើគំនូរដើមជាអ្វី?",r1:"គំនូរដើមគឺជាស្នាដៃបែបប្រពៃណីតែមួយគត់ គ្មានពីរ ដែលខ្ញុំគូរដោយដៃផ្ទាល់។",
 q2:"តើគំនូរដើមមានវិញ្ញាបនបត្រទេ?",r2:"មាន។ គំនូរដើមទាំងអស់ត្រូវបានលក់ជាមួយវិញ្ញាបនបត្របញ្ជាក់ភាពពិតប្រាកដរបស់វា។",
-q3:"តើព្រីនជាអ្វី?",r3:"ព្រីនគឺជាច្បាប់ចម្លងចំនួនកំណត់នៃគំនូរមួយរបស់ខ្ញុំ។ គំនូរដើម និងព្រីនត្រូវបានរាយដោយឡែកពីគ្នា ហើយនីមួយៗមានទំព័រ តម្លៃ និងស្ថានភាពផ្ទាល់ខ្លួន។ ព្រីននីមួយៗមានចំនួនកំណត់ ហើយទំព័ររបស់វាបង្ហាញថាលក់បានប៉ុន្មាន និងនៅសល់ប៉ុន្មាន។ ពេលព្រីនចុងក្រោយត្រូវបានលក់អស់ វានឹងបង្ហាញថា «អស់ស្តុក»។",
+q3:"តើព្រីនជាអ្វី?",r3:"ព្រីនគឺជាច្បាប់ចម្លងចំនួនកំណត់នៃគំនូរមួយរបស់ខ្ញុំ។ ព្រីនត្រូវបានធ្វើលើក្រដាស ឬលើផ្ទាំងក្រណាត់ អាស្រ័យលើគំនូរនីមួយៗ ហើយគំនូរខ្លះមានទាំងពីរ។ សូមជ្រើសរើសសម្ភារៈនៅលើទំព័រគំនូរ ព្រោះតម្លៃ ទំហំ និងចំនួនដែលនៅសល់អាចខុសគ្នា។ គំនូរដើម និងព្រីនត្រូវបានរាយដោយឡែកពីគ្នា ហើយនីមួយៗមានទំព័រ តម្លៃ និងស្ថានភាពផ្ទាល់ខ្លួន។ ព្រីននីមួយៗមានចំនួនកំណត់ ហើយទំព័ររបស់វាបង្ហាញថាលក់បានប៉ុន្មាន និងនៅសល់ប៉ុន្មាន។ ពេលព្រីនចុងក្រោយត្រូវបានលក់អស់ វានឹងបង្ហាញថា «អស់ស្តុក»។",
 q4:"តើអាចដឹកជញ្ជូនទៅបរទេសបានទេ?",r4:"បាន។ ខ្ញុំបានផ្ញើស្នាដៃរបស់ខ្ញុំទៅទូទាំងពិភពលោកតាមរយៈប្រៃសណីយ៍ក្នុងស្រុក។",
 q5:"តើខ្ញុំដឹងដោយរបៀបណាថាគំនូរនៅមានលក់ឬទេ?",r5:"គំនូរនីមួយៗមានស្លាកមួយក្នុងចំណោមបី៖ នៅមាន បានកក់ ឬលក់រួច។ «បានកក់» មានន័យថាមានគេសុំទិញរួចហើយ ហើយស្ទូឌីយោកំពុងរក្សាទុកឲ្យគាត់។ បើអ្នកមិនច្បាស់ សូមផ្ញើសារមកខ្ញុំ។",
 q6:"តើខ្ញុំទិញគំនូរដោយរបៀបណា?",r6:"សូមបើកគំនូរមួយ ដើម្បីមើលទំព័ររបស់វា ដែលមានបង្ហាញតម្លៃ និងថាតើនៅមានលក់ឬអត់។ អ្នកអាចដាក់គំនូរដើម ឬព្រីនក្នុងកន្ត្រក ឬចុច «បញ្ជាទិញ» ដើម្បីផ្ញើសារទៅស្ទូឌីយោ។ សារនោះនឹងមានឈ្មោះគំនូរ និងបញ្ជាក់ថាអ្នកចង់បានគំនូរដើម ឬព្រីន ដូច្នេះអ្នកមិនចាំបាច់វាយអ្វីទេ។ ខ្ញុំនឹងបញ្ជាក់តម្លៃ ការទូទាត់ និងការដឹកជញ្ជូនជាមួយអ្នក។",
@@ -528,6 +552,7 @@ cart_note:"សូមបំពេញព័ត៌មានរបស់អ្នក
 "Send by":"ផ្ញើតាម","text message":"សារ SMS",email:"អ៊ីមែល","Copy message":"ចម្លងសារ",Remove:"ដកចេញ",
 hello:"សួស្តី ណាក់ ណយ ខ្ញុំចង់ទិញ៖",myname:"ឈ្មោះខ្ញុំ",pay:"សូមប្រាប់ខ្ញុំពីរបៀបទូទាត់។",subject:"សំណើបញ្ជាទិញពីគេហទំព័រ Nak Noy Art Studio"}};
 
+Object.assign(T.km,{"Print on":"ព្រីនលើ","Print on paper":"ព្រីនលើក្រដាស","Print on canvas":"ព្រីនលើផ្ទាំងក្រណាត់","Print on paper or canvas":"ព្រីនលើក្រដាស ឬផ្ទាំងក្រណាត់",Paper:"ក្រដាស",Canvas:"ផ្ទាំងក្រណាត់",From:"ចាប់ពី"});
 T.en.s_title="All the paintings";T.en.rel_title="Related paintings";T.km.rel_title="គំនូរផ្សេងទៀត";T.km.s_title="គំនូរទាំងអស់";
 const t=k=>(T[LANG]&&T[LANG][k])||T.en[k]||k;
 const ttl=p=>LANG==="km"&&p.titleKm?p.titleKm:p.title;
@@ -596,10 +621,15 @@ chips(document.getElementById("fMed"),["All",...new Set(PAINTINGS.flatMap(mediaO
   document.getElementById("fAvail").appendChild(b);})();
 
 const SURFACE={Acrylic:"canvas",Ink:"paper",Watercolor:"paper"};
-const mt=p=>{const km=LANG==="km",gs=[];let n=0;
-  mediaOf(p).forEach(m=>{const s=SURFACE[m]||"";let g=gs.find(x=>x.s===s);if(!g){g={s,n:[]};gs.push(g);}g.n.push(km||n++===0?t(m):t(m).toLowerCase());});
+const mt=(p,ns)=>{const km=LANG==="km",gs=[];let n=0;
+  mediaOf(p).forEach(m=>{const s=ns?"":(SURFACE[m]||"");let g=gs.find(x=>x.s===s);if(!g){g={s,n:[]};gs.push(g);}g.n.push(km||n++===0?t(m):t(m).toLowerCase());});
   return gs.map(g=>g.n.join(km?" និង ":" and ")+(g.s?" "+t("on "+g.s):"")).join(km?" និង ":", ");};
 const pt=v=>v==null?t("Coming soon"):money(v);
+function printPrice(p){const v=pOpts(p).map(x=>x.price).filter(x=>x!=null);if(!v.length)return t("Coming soon");return(new Set(v).size>1?t("From")+" ":"")+money(Math.min(...v));}
+function printMeta(p){const os=pOpts(p),e=os[0];
+  if(os.length>1)return mt(p,true)+" · "+t("Print on paper or canvas");
+  if(e.surface)return mt(p,true)+" · "+t("Print on "+e.surface)+" · "+esc(e.size||p.size);
+  return mt(p)+" · "+esc(e.size||p.size);}
 const ITEMS=PAINTINGS.flatMap(p=>[p.original&&{p,k:"o"},p.print&&{p,k:"p"}].filter(Boolean));
 const itemAvail=it=>it.k==="o"?oAvail(it.p):pAvail(it.p);
 const itemUrl=it=>"#painting/"+it.p.slug+(it.k==="o"?"-original":"-print");
@@ -613,8 +643,8 @@ function render(){
     <a class="card" href="${itemUrl(it)}" aria-label="${esc(ttl(p))}, ${t(o?"Original":"Print")}">
       ${artBox(p,false,it.k)}
       <h3>${esc(ttl(p))}</h3>
-      <div class="meta">${mt(p)} · ${esc(o?p.size:(p.print.size||p.size))}</div>
-      <div class="line"><span>${t(o?"Original":"Print")}</span><span class="price">${pt(o?p.original.price:p.print.price)}</span><span class="st ${st}">${o?STATUS[st]:(st==="available"?leftText(p):t("Sold out"))}</span></div>
+      <div class="meta">${o?mt(p)+" · "+esc(p.size):printMeta(p)}</div>
+      <div class="line"><span>${t(o?"Original":"Print")}</span><span class="price">${o?pt(p.original.price):printPrice(p)}</span><span class="st ${st}">${o?STATUS[st]:(st==="available"?leftText(p):t("Sold out"))}</span></div>
     </a>`;}).join(""):`<p class="empty">${t("empty")}</p>`;
   document.getElementById("more").innerHTML=list.length>state.shown?`<button class="btn" type="button" id="moreBtn">${t("Show more")} (${list.length-state.shown})</button>`:"";
   bindCards();
@@ -662,34 +692,35 @@ zimg.addEventListener("click",e=>{
 document.getElementById("xZoomBtn").onclick=()=>zoomDlg.close();
 zoomDlg.addEventListener("click",e=>{if(e.target===zoomDlg||e.target.id==="zstage")zoomDlg.close();});
 
+const SURF_PICK={};
 function openItem(slugKey) {
   const it = ITEMS.find(x => (x.p.slug + (x.k === "o" ? "-original" : "-print")) === slugKey);
   if (!it) return false;
   const p = it.p, o = it.k === "o";
-  const st = o ? p.original.status : (pAvail(p) ? "available" : "sold");
-  const price = o ? p.original.price : p.print.price;
-  const canBuy = (o ? oAvail(p) : pAvail(p)) && price != null;
-  const cartKey = p.slug + "|" + it.k;
-  const inCart = !!cart[cartKey];
+  const opts = o ? [] : pOpts(p);
+  // Which print surface is selected (paper or canvas); remembered per painting.
+  let cur = o ? null : (opts.find(x => x.surface && x.surface === SURF_PICK[p.slug]) || opts.find(x => remOf(x) > 0) || opts[0]);
+  const entry = () => o ? p.original : cur;
+  const cartKeyNow = () => p.slug + "|" + it.k + (!o && cur.surface ? "|" + cur.surface : "");
   const shareUrl = new URL(itemUrl(it), location.href).href;
+  const surfName = s => t(s === "canvas" ? "Canvas" : "Paper");
+
+  const picker = (!o && opts.length > 1 && opts.every(x => x.surface))
+    ? `<div class="surf" role="group" aria-label="${t("Print on")}"><div class="surf-l">${t("Print on")}</div><div class="surf-b">${opts.map(x => `<button type="button" class="sopt" data-surf="${x.surface}" aria-pressed="${x === cur}">${surfName(x.surface)}<small>${pt(x.price)}</small></button>`).join("")}</div></div>`
+    : "";
 
   dlg.innerHTML = `<div class="xwrap"><button class="xbtn" type="button" id="xDlgBtn" aria-label="${t("Close")}">&times;</button></div><div class="dlg">
     ${artBox(p, true, it.k)}
     <div class="info">
-      <div class="st ${st}">${o ? STATUS[st] : (st === "available" ? leftText(p) : t("Sold out"))}</div>
+      <div class="st" id="dStatus"></div>
       <h2 id="dTitle">${esc(ttl(p))}</h2>
-      <div class="price" style="font-size:28px;margin-bottom:16px">${pt(price)}</div>
-      <dl class="facts">
-        <dt>${t("Type")}</dt><dd>${t(o ? "Original" : "Print")}</dd>
-        <dt>${t("Medium")}</dt><dd>${mt(p)}</dd>
-        <dt>${t("Size")}</dt><dd>${esc(o ? p.size : (p.print.size || p.size))}</dd>
-        ${o ? `<dt>${t("Certificate")}</dt><dd>${t("Included with the original authentication")}</dd>` : ""}
-      </dl>
+      <div class="price" id="dPrice" style="font-size:28px;margin-bottom:16px"></div>
+      ${picker}
+      <dl class="facts" id="dFacts"></dl>
       <h3>${t("Meaning")}</h3> 
       <p style="color:var(--mute);margin-bottom:24px">${esc(LANG === "km" && p.meaningKm ? p.meaningKm : p.meaning)}</p>
       <div>
-        ${canBuy ? `<button class="btn solid" type="button" id="addCartBtn">${t(inCart ? "In your cart" : "Add to cart")}</button>` : ""}
-        <button class="btn" type="button" id="closeDlgBtn">${t("Close")}</button>
+        <span id="dAdd"></span><button class="btn" type="button" id="closeDlgBtn">${t("Close")}</button>
       </div>
       <div class="share">
         <span>${t("Share")}:</span>
@@ -697,6 +728,40 @@ function openItem(slugKey) {
       </div>
     </div>
   </div>${relatedHTML(p)}`;
+
+  // Fills the parts that change when the print surface changes: status, price, facts and the cart button.
+  const paint = () => {
+    const e = entry(), price = e.price;
+    const avail = o ? oAvail(p) : remOf(e) > 0;
+    const st = o ? e.status : (avail ? "available" : "sold");
+    const stEl = dlg.querySelector("#dStatus");
+    stEl.className = "st " + st;
+    stEl.textContent = o ? STATUS[st] : (avail ? leftText(p, e) : t("Sold out"));
+    dlg.querySelector("#dPrice").textContent = pt(price);
+    const size = o ? p.size : (e.size || p.size);
+    dlg.querySelector("#dFacts").innerHTML =
+      `<dt>${t("Type")}</dt><dd>${t(o ? "Original" : "Print")}</dd>
+       <dt>${t("Medium")}</dt><dd>${mt(p, !o && !!e.surface)}</dd>
+       ${!o && e.surface ? `<dt>${t("Print on")}</dt><dd>${surfName(e.surface)}</dd>` : ""}
+       <dt>${t("Size")}</dt><dd>${esc(size)}</dd>
+       ${o ? `<dt>${t("Certificate")}</dt><dd>${t("Included with the original authentication")}</dd>` : ""}`;
+    const slot = dlg.querySelector("#dAdd");
+    if (avail && price != null) {
+      slot.innerHTML = `<button class="btn solid" type="button" id="addCartBtn">${t(cart[cartKeyNow()] ? "In your cart" : "Add to cart")}</button>`;
+      const addBtn = slot.firstElementChild;
+      addBtn.onclick = () => {
+        const k = cartKeyNow();
+        cart[k] = Math.min((cart[k] || 0) + 1, o ? 1 : remOf(entry()));
+        saveCart();
+        addBtn.textContent = t("Added to cart");
+      };
+    } else slot.innerHTML = "";
+    dlg.querySelectorAll(".sopt").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.surf === cur.surface)));
+  };
+  paint();
+  dlg.querySelectorAll(".sopt").forEach(b => {
+    b.onclick = () => { cur = opts.find(x => x.surface === b.dataset.surf) || cur; SURF_PICK[p.slug] = cur.surface; paint(); };
+  });
 
   const art = dlg.querySelector(".art");
   art.addEventListener("click", e => {
@@ -707,15 +772,6 @@ function openItem(slugKey) {
   const prev = dlg.querySelector(".prev"), next = dlg.querySelector(".next");
   if (prev) prev.onclick = () => setSlide(art, +art.dataset.i - 1);
   if (next) next.onclick = () => setSlide(art, +art.dataset.i + 1);
-
-  const addBtn = dlg.querySelector("#addCartBtn");
-  if (addBtn) {
-    addBtn.onclick = () => {
-      cart[cartKey] = Math.min((cart[cartKey] || 0) + 1, o ? 1 : rem(p));
-      saveCart();
-      addBtn.textContent = t("Added to cart");
-    };
-  }
 
   dlg.querySelector("#copyLinkBtn").onclick = function () {
     try { navigator.clipboard.writeText(shareUrl); } catch (_) {}
@@ -740,8 +796,12 @@ document.getElementById("more").addEventListener("click",e=>{if(e.target.closest
 document.getElementById("q").addEventListener("input",e=>{state.q=e.target.value.trim().toLowerCase();state.shown=24;render();});
 
 let cart={};
-function lineOf(k){const a=k.split("|"),p=PAINTINGS.find(x=>x.slug===a[0]),o=a[1]==="o",e=p&&(o?p.original:p.print);
-  return e?{p,price:e.price,label:o?"Original":"Print",max:o?1:rem(p),ok:(o?oAvail(p):pAvail(p))&&e.price!=null}:null;}
+function lineOf(k){const a=k.split("|"),p=PAINTINGS.find(x=>x.slug===a[0]),o=a[1]==="o";
+  let e=null;
+  if(p){if(o)e=p.original;else if(p.print)e=a[2]?pOpts(p).find(x=>x.surface===a[2]):(p.print.options?null:p.print);}
+  if(!e)return null;
+  const sf=o?"":(e.surface||"");
+  return{p,price:e.price,label:o?"Original":"Print",surface:sf,name:sf?t("Print on "+sf):t(o?"Original":"Print"),med:mt(p,!!sf),max:o?1:remOf(e),ok:(o?oAvail(p):remOf(e)>0)&&e.price!=null};}
 try{const c=JSON.parse(localStorage.getItem("nn_cart2")||"{}");Object.keys(c).forEach(k=>{const l=lineOf(k);if(l&&l.ok&&c[k]>0)cart[k]=Math.min(c[k],l.max);});}catch(_){}
 const cartDlg=document.getElementById("cartDlg");
 const CH_NAMES={whatsapp:"WhatsApp",telegram:"Telegram",messenger:"Messenger",sms:"text message",email:"email"};
@@ -755,7 +815,7 @@ const writeFields=v=>CART_FIELDS.forEach((id,i)=>{const e=document.getElementByI
 function orderText(){
   let total=0;
   const lines=Object.keys(cart).map((k,i)=>{const l=lineOf(k),q=cart[k];total+=l.price*q;
-    return (i+1)+". "+ttl(l.p)+" - "+t(l.label)+", "+mt(l.p)+(q>1?" x"+q:"")+" - "+money(l.price*q);});
+    return (i+1)+". "+ttl(l.p)+" - "+l.name+", "+l.med+(q>1?" x"+q:"")+" - "+money(l.price*q);});
   const info=[["Name","cName"],["Email","cEmail"],["Phone or WhatsApp","cPhone"],["Country","cCountry"],["Note","cNote"]].filter(x=>fv(x[1])).map(x=>t(x[0])+": "+fv(x[1])).join("\n");
   return t("hello")+"\n"+lines.join("\n")+"\n"+t("Total")+": "+money(total)+"\n"+(info?info+"\n":"")+t("pay");
 }
@@ -772,7 +832,7 @@ function drawCart(){
   if(!ids.length){cartDlg.innerHTML=`<div class="info"><h2 id="cTitle">${t("cart_empty")}</h2><p style="color:var(--mute)">${t("cart_empty_p")}</p><button class="btn" type="button" data-act="close">${t("Close")}</button></div>`;return;}
   let total=0;
   const rows=ids.map(k=>{const l=lineOf(k),q=cart[k];total+=l.price*q;
-    return `<div class="ci"><div><b>${esc(ttl(l.p))}</b><div class="meta">${t(l.label)}, ${mt(l.p)}${l.label==="Original"?", "+t("with certificate"):""}</div>${l.label==="Print"?`<div class="qty"><button type="button" data-act="minus" data-id="${k}" aria-label="-">−</button>${q}<button type="button" data-act="plus" data-id="${k}" aria-label="+">+</button></div>`:""}</div><div style="text-align:right"><div class="price">${money(l.price*q)}</div><button type="button" class="f" data-act="del" data-id="${k}">${t("Remove")}</button></div></div>`;}).join("");
+    return `<div class="ci"><div><b>${esc(ttl(l.p))}</b><div class="meta">${l.name}, ${l.med}${l.label==="Original"?", "+t("with certificate"):""}</div>${l.label==="Print"?`<div class="qty"><button type="button" data-act="minus" data-id="${k}" aria-label="-">−</button>${q}<button type="button" data-act="plus" data-id="${k}" aria-label="+">+</button></div>`:""}</div><div style="text-align:right"><div class="price">${money(l.price*q)}</div><button type="button" class="f" data-act="del" data-id="${k}">${t("Remove")}</button></div></div>`;}).join("");
   const links=Object.keys(CH_NAMES).filter(c=>CHANNELS[c]).map(c=>`<a class="btn" data-ch="${c}" href="${chLink(c)}" ${c==="sms"||c==="email"?"":'target="_blank" rel="noopener"'}>${t("Send by")} ${c==="sms"||c==="email"?t(CH_NAMES[c]):CH_NAMES[c]}</a>`).join("");
   const inp=(id,type,ph,ac)=>`<input class="search" id="${id}" type="${type}" placeholder="${t(ph)}" aria-label="${t(ph)}" autocomplete="${ac}" style="display:block;max-width:none;margin:8px 0">`;
   cartDlg.innerHTML=`<div class="info"><h2 id="cTitle">${t("Your cart")}</h2>${rows}
